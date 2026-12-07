@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Study notes · Retargeting under noise</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <style>
+    main.wrap { max-width: 780px; padding: 42px 0; }
+    main p { font-size: 16px; line-height: 1.65; margin: 12px 0; }
+    main h2 { margin-top: 30px; font-size: 22px; }
+    main a { color: #176147; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a href="index.html">Back to optimizer replay</a>
+    <h1>Study notes<span>.</span></h1>
+    <p>SPIDER, EigenDEXplore and Grasping the Future (GTF) retarget the same human demonstration to a simulated right Inspire hand. The methods differ in how they sample candidate actions. SPIDER uses joint-space noise. EigenDEXplore uses posture PCA. GTF uses forecast trajectories to shape the noise across the fingers and the three-second planning horizon.</p>
+    <h2>Reading the skeletons</h2>
+    <p>Each optimizer update evaluates 1,024 candidates. The recorder saved all 17 hand landmarks for eight fixed candidate indices at 100 Hz. Each colored skeleton follows one candidate through the plan. Each fingertip leaves a short trail. The solid hand follows the updated plan. The diamond marks the reference object origin.</p>
+    <p>The optimizer charts measure all 300 steps of the selected plan. The outcomes table measures four seconds of executed motion across three optimizer seeds. Change the budget between 8 and 16 updates per replan to compare those separate runs.</p>
+    <h2>What the comparisons show</h2>
+    <p>On spoon, conditioning 16 GTF forecasts on the current frame and the next reference object goal yielded 17.6 mm mean object-position RMSE at 16 optimizer updates. SPIDER reached 23.9 mm and EigenDEXplore reached 55.1 mm.</p>
+    <p>On blue cup, the full-path GTF configuration gave the lowest mean position error at 8.8 mm. EigenDEXplore had the lowest physics cost. Pencil was sensitive to the forecast draws. For the 32-forecast configuration, an independent bank changed mean placement error from 16.7 mm to 71.6 mm on the same demonstration.</p>
+    <h2>Sources and credits</h2>
+    <p>Human demonstrations come from <a href="https://oakink.net/v2/">OakInk 2</a> by Xinyu Zhan, Lixin Yang, Yifei Zhao, Kangrui Mao, Hanlin Xu, Zenan Lin, Kailin Li and Cewu Lu (CVPR 2024). The cropped and resampled camera clips, reconstructed human reference views and adaptations of the OakInk 2 data are provided under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. See the <a href="https://huggingface.co/datasets/kelvin34501/OakInk-v2">dataset card</a>.</p>
+    <p>The simulator uses the Inspire Robotics hand geometry distributed with <a href="https://github.com/facebookresearch/spider">SPIDER</a>. Its compiled visual meshes were converted for the browser. See the <a href="https://github.com/facebookresearch/spider/blob/main/LICENSE">SPIDER license</a>. The renderer uses <a href="THREE-LICENSE.txt">Three.js under the MIT license</a>.</p>
+    <p>Method references include <a href="https://github.com/hgupt3/eigendexplore">EigenDEXplore</a> and <a href="https://github.com/RustinS/grasping-the-future">Grasping the Future</a>.</p>
+  </main>
+</body>
+</html>
