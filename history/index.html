@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forecast experiments · Motion lab</title><link rel="stylesheet" href="../dashboard.css?v=film2">
+<style>
+main.wrap{max-width:1120px;padding:36px 0 10px}.mast-inner{max-width:1120px}
+main h1{margin:8px 0 16px}main h2{font-size:clamp(24px,3vw,38px);letter-spacing:-.045em;margin:8px 0}
+main h3{font-size:19px;margin:18px 0 8px;letter-spacing:-.02em}main p{max-width:83ch;font-size:15px;line-height:1.55;color:#44594e;margin:8px 0}
+main a,footer a{color:#136944;text-underline-offset:3px}
+.jump{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 22px}.jump a{padding:6px 13px;border:1px solid #b7c8bd;border-radius:20px;text-decoration:none}
+article{margin:32px 0 0;padding-top:21px;border-top:1px solid var(--rule);scroll-margin-top:12px}
+.compare{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start;margin:15px 0}
+video{display:block;width:100%;height:auto;background:#19201d;border-radius:10px}figure{margin:0}
+figcaption,.small{font-size:12px;color:#53665a;line-height:1.45;margin:6px 0}
+table{font-size:13px}td,th{padding:9px 8px;font-variant-numeric:tabular-nums}table b{color:#166745}
+details{margin:14px 0}summary{color:#125f43}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:14px 0}.pair h3{margin:0 0 8px}
+@media(max-width:800px){.compare,.pair{grid-template-columns:1fr}.mast-inner,.wrap{width:94%}main.wrap{padding-top:21px}article{margin-top:24px}table{font-size:12px}}
+</style>
+</head><body><header class="mast"><div class="wrap mast-inner"><span class="brand">Motion lab</span><span class="mast-rule"></span><span>Retargeting under noise</span><a href="../">Synchronized replay ↗</a></div></header>
+<main class="wrap">
+<div class="eyebrow">Archived experiments</div><h1>Where the forecasts helped<span>.</span></h1>
+<p>Spoon gave the most consistent improvement. On cup, free forecasts reduced placement error and physics cost. On pencil, redrawing the forecasts changed the apparent placement advantage. The films show the original human motion and all three methods over the full four seconds of each execution.</p>
+<nav class="jump" aria-label="Go to a result"><a href="#spoon">Spoon</a><a href="#cup">Blue cup</a><a href="#pencil">Pencil</a><a href="#selection">Selection and data</a></nav>
+<article id="spoon"><div class="eyebrow">Spoon pickup</div><h2>Earlier cost convergence, with a repeatable tracking gain</h2>
+<p>With the shared 16-forecast full-path setting, GTF reached the first-replan cost target at updates <strong>9, 8 and 6</strong>. SPIDER reached it at <strong>10, 10 and 12</strong>, respectively. EigenDEXplore never sustained it on these seeds. At 16 updates, GTF beat both baselines on all three mean execution metrics with two independent sets of forecasts.</p>
+<p>The next-object-goal setting gave the lowest spoon position error in the six-setting sweep. It beat both baselines on executed cost on all three seeds. This setting used one set of forecast draws.</p>
+<div class="compare"><figure><video controls playsinline preload="none" poster="spoon-goal16.jpg" src="spoon-goal16.mp4" aria-label="Spoon pickup with 16 next-object-goal forecasts and both baselines"></video><figcaption>16 next-object-goal forecasts · 16 optimizer updates per replan</figcaption></figure>
+<div><div class="table-scroll"><table aria-label="Spoon matched three-seed means"><thead><tr><th>Method</th><th>Position</th><th>Orientation</th><th>Physics cost</th></tr></thead><tbody>
+<tr><th>SPIDER</th><td>23.9 mm</td><td>18.28°</td><td>0.08004</td></tr>
+<tr><th>EigenDEXplore</th><td>55.1 mm</td><td>27.83°</td><td>0.12412</td></tr>
+<tr><th>GTF · next goal 16</th><td><b>17.6 mm</b></td><td><b>11.99°</b></td><td><b>0.05715</b></td></tr>
+<tr><th>GTF · full path 16</th><td>20.1 mm</td><td>12.02°</td><td>0.05782</td></tr>
+<tr><th>Full path · fresh draws</th><td>22.6 mm</td><td>11.65°</td><td>0.05746</td></tr>
+</tbody></table></div><p class="small">Bold values mark where the filmed next-goal setting beats both baselines. A separate planner with doubled object-pose weights reached 0.05592 executed cost and 11.53° orientation error.</p><a href="../?task=spoon">Watch full-path GTF and inspect its optimizer updates ↗</a></div></div>
+<h3>What eight updates bought</h3><p>In separate eight-update executions, full-path GTF’s position error averaged <strong>31.6 mm</strong>, versus 54.8 mm for SPIDER and 58.7 mm for EigenDEXplore. GTF’s cost averaged 0.06277, versus 0.08086 and 0.10286. The grasp-and-lift proxy counted <strong>0/3 GTF, 1/3 SPIDER and 3/3 EigenDEXplore</strong>. At 16 updates the same counts were 3/3, 3/3 and 2/3.</p>
+<a href="spoon-path16-eight-updates.mp4">Watch the eight-update spoon executions ↗</a>
+</article>
+<article id="cup"><div class="eyebrow">Blue cup transfer</div><h2>Free forecasts improved cup placement and cost</h2>
+<p>With 16 free forecasts, GTF had the lowest mean executed cost among the six settings. It placed the cup more accurately than either baseline. EigenDEXplore had the smallest orientation error by 0.025°. This setting used one set of forecast draws.</p>
+<div class="compare"><figure><video controls playsinline preload="none" poster="blue-cup-free16.jpg" src="blue-cup-free16.mp4" aria-label="Blue cup transfer with 16 free forecasts and both baselines"></video><figcaption>16 free forecasts · 16 optimizer updates per replan</figcaption></figure>
+<div><div class="table-scroll"><table aria-label="Blue cup matched three-seed means"><thead><tr><th>Method</th><th>Position</th><th>Orientation</th><th>Physics cost</th></tr></thead><tbody>
+<tr><th>SPIDER</th><td>10.7 mm</td><td>4.275°</td><td>0.01957</td></tr>
+<tr><th>EigenDEXplore</th><td>12.0 mm</td><td><b>2.979°</b></td><td>0.01702</td></tr>
+<tr><th>GTF · free 16</th><td><b>8.4 mm</b></td><td>3.004°</td><td><b>0.01509</b></td></tr>
+</tbody></table></div><p class="small">The lowest GTF position error alone was 8.11 mm with 32 next-goal forecasts. Free 16 had the best combined score.</p><a href="../?task=cup">Compare the shared full-path setting ↗</a></div></div>
+</article>
+<article id="pencil"><div class="eyebrow">Pencil repositioning</div><h2>Cost and orientation gains survived fresh forecasts</h2>
+<p>With 32 free forecasts, GTF led all three metrics on the first forecast set. With fresh draws, position error rose from <strong>16.7 to 71.6 mm</strong>, worse than either baseline. Mean physics cost and orientation error remained lower than both. The two films use the same demonstration, optimizer seeds, reference-centered plans and baseline executions.</p>
+<div class="pair"><figure><h3>Original forecast draws</h3><video controls playsinline preload="none" poster="pencil-free32.jpg" src="pencil-free32.mp4" aria-label="Pencil comparison with original free forecasts"></video><figcaption>32 free forecasts · draw seeds 42 and 43</figcaption></figure><figure><h3>Independent forecast draws</h3><video controls playsinline preload="none" poster="pencil-free32-repeat.jpg" src="pencil-free32-repeat.mp4" aria-label="Pencil comparison with fresh free forecasts"></video><figcaption>32 free forecasts · draw seeds 44 and 45</figcaption></figure></div>
+<div class="table-scroll"><table aria-label="Pencil matched three-seed means"><thead><tr><th>Method</th><th>Position</th><th>Orientation</th><th>Physics cost</th></tr></thead><tbody>
+<tr><th>SPIDER</th><td>67.4 mm</td><td>25.73°</td><td>0.12104</td></tr>
+<tr><th>EigenDEXplore</th><td>27.1 mm</td><td>69.09°</td><td>0.26335</td></tr>
+<tr><th>GTF · original draws</th><td><b>16.7 mm</b></td><td><b>16.51°</b></td><td><b>0.07349</b></td></tr>
+<tr><th>GTF · fresh draws</th><td>71.6 mm</td><td><b>23.47°</b></td><td><b>0.11167</b></td></tr>
+</tbody></table></div>
+</article>
+<article id="selection"><h2>How to read the comparisons</h2>
+<p>Each film contains three optimizer seeds in order, 973503, 973504 and 973505. Each seed occupies eight seconds of video at half speed. Tables average all three four-second runs. Translation and rotation are whole-episode object RMSE. Physics cost is the mean stock execution cost. Lower is better for all three.</p>
+<p>For each demonstration we compared full-path, next-object-goal and free forecasts at 16 and 32 draws, with the same planner objective and 1,024 candidates per update. A task’s score is the geometric mean of its three metric ratios to SPIDER. These historical examples show the lowest score on each demonstration after looking at the results. The main replay uses 16 full-path forecasts everywhere because it had the lowest worst-task score.</p>
+<p>The spoon cost target is 105% of SPIDER’s final first-replan center cost on the same seed and budget. The reported update is the first one that stays below or at that target. Grasp and lift requires a 10 mm rise with simultaneous thumb and other-finger contact for 100 ms. In the original five-task study, full-path GTF beat both baselines on executed cost in 9 of 15 task–seed pairs and on position in 5 of 15.</p>
+<p><a href="measurements.json">Download per-seed measurements, forecast-setting scores and film hashes</a> · <a href="../study.html">Study notes and source credits</a></p>
+</article></main><footer class="wrap">Motion lab <span>OakInk2 · SPIDER · EigenDEXplore · Grasping the Future</span></footer></body></html>
