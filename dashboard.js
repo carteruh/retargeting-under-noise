@@ -3,14 +3,13 @@
   const $=id=>document.getElementById(id), d=window.retargetData;
   const names={iid:"SPIDER",eigendexplore:"EigenDEXplore",forecast:"GTF",free32:"GTF",goal16:"GTF",pose2:"GTF"};
   const subtitles={iid:"Joint space",eigendexplore:"Posture PCA",forecast:"16 · Path",free32:"32 · Free",goal16:"16 · Next goal",pose2:"16 · Path, 2× pose"};
-  const configs={pick_spoon_bowl:["goal16","forecast","pose2"],rearrange_blue_cup:["forecast"],rearrange_pencil:["free32","forecast"]};
   const configLabels={goal16:"16 · Next object goal",forecast:"16 · Full object path",pose2:"16 · Full path, 2× pose weight",free32:"32 · Free forecast"};
-  const films={pick_spoon_bowl:["spoon-next-goal.mp4","Watch all three next-goal spoon runs"],rearrange_blue_cup:["blue-cup.mp4","Watch all three full-path cup runs"],rearrange_pencil:["pencil-free32.mp4","Watch all three free-forecast pencil runs"]};
+
   const colors=["#4383c7","#b77920","#12815e"];
   const titles={pick_spoon_bowl:"Spoon lift from a cup",rearrange_blue_cup:"Blue cup transfer",rearrange_pencil:"Pencil repositioning"};
   const labels=["Object position","Object orientation","Physics cost"], units=["mm","°",""];
   const fmt=(v,i)=>Number(v).toFixed(i===2?4:1), mean=v=>v.reduce((a,b)=>a+b,0)/v.length;
-  const state={task:"pick_spoon_bowl",prior:"goal16",source:"mocap",commit:0,update:1,frame:0,budget:16,ready:false,playing:false,ticket:0};
+  const state={task:"pick_spoon_bowl",prior:window.sharedGTF.arm,source:"mocap",commit:0,update:1,frame:0,budget:16,ready:false,playing:false,ticket:0};
   const panels=[],charts=[],video=$("source");
   const methods=()=>["iid","eigendexplore",state.prior];
   const records=()=>methods().map(m=>d[state.task].methods[m]);
@@ -94,11 +93,10 @@
     });
     const changes=[0,1].map(j=>{const change=(averages[2][2]/averages[j][2]-1)*100;return Math.abs(change).toFixed(1)+"% "+(change<0?"lower":"higher")+" than "+names[ms[j]]});
     $("finding").textContent="At "+budget+" updates, GTF’s mean executed physics cost is "+changes[0]+" and "+changes[1]+".";
-    const repeat=ms[2]==="free32"&&budget===16;
-    $("replication").hidden=!repeat;
-    if(repeat){
-      const rep=records()[2].replication;
-      $("replication").textContent="Independent forecast bank · On the same pencil demonstration, GTF’s 32-draw placement error changed from "+fmt(averages[2][0],0)+" to "+fmt(mean(rep.map(x=>x.score[0])),0)+" mm. Its cost changed from "+fmt(averages[2][2],2)+" to "+fmt(mean(rep.map(x=>x.score[2])),2)+".";
+    const repeat=window.sharedGTF.repeat?.[state.task];
+    $("replication").hidden=budget!==16||!repeat;
+    if(repeat && budget===16){
+      $("replication").textContent="Independent forecast draws · With the same setting and three optimizer seeds, position RMSE was "+fmt(repeat.pos_mm,0)+" mm, orientation RMSE was "+fmt(repeat.ori_deg,1)+"° and physics cost was "+fmt(repeat.cost,2)+".";
     }
     for(const b of $("budgets").children)isActive(b,+b.dataset.budget===budget);
   }
@@ -113,7 +111,7 @@
   function draw(){
     if(!state.ready)return;
     const curves=records(),st=steps()[state.frame],t=(1+st+state.commit*150)*.01;
-    if(state.task==="rearrange_blue_cup")CupFilm.updateClock(t);
+    ExecutionFilm.updateClock(t);
     $("time").max=last();$("time").value=state.frame;$("update").value=state.update;
     $("updateValue").textContent=String(state.update).padStart(2,"0")+" / 16";
     $("clock").textContent=clock((st+1)*.01)+" / 3.00 s";
@@ -141,17 +139,14 @@
   async function select(changeSource,startPlayback=false){
     stop();state.ready=false;const stamp=++state.ticket,task=state.task,ms=methods();
     $("status").classList.remove("error");$("status").textContent="Loading recorded trajectories…";
-    $("taskTitle").textContent=titles[task];$("priorWrap").hidden=configs[task].length===1;
-    $("prior").replaceChildren(...configs[task].map(m=>new Option(configLabels[m],m)));$("prior").value=state.prior;
-    const cup=task==="rearrange_blue_cup";
-    CupFilm.select(cup,films[task][0]);
-    $("film").href=cup?"#cupFilm":films[task][0];
-    $("film").textContent=cup?"Compare with the original blue-cup film":films[task][1]+" ↗";
-    $("film").onclick=cup?event=>{event.preventDefault();stop();CupFilm.open()}:null;
+    $("taskTitle").textContent=titles[task];
+    $("sharedLabel").textContent=configLabels[state.prior];
+    ExecutionFilm.select(task,state.prior,titles[task],d[task].methods[state.prior].executed[0]);
+    $("film").onclick=event=>{event.preventDefault();stop();ExecutionFilm.open()};
     for(const b of $("tasks").children)isActive(b,b.dataset.task===task);
     $("commit").value=state.commit;
     $("scope").textContent="Position and orientation are RMSE over all 300 steps of the updated three-second plan. Each curve spans 16 updates."+(state.prior==="pose2"?" GTF’s optimizer cost uses double object-pose weight. Use the executed table for a common-cost comparison.":" Physics cost is the recorded three-second center cost.");
-    if(cup)$("scope").textContent+=" The cup skeletons and plan curves come from an independent optimizer capture. Only the first 1.5, 1.5 and 1.0 seconds of the three final plans were executed in that repeat.";
+    $("scope").textContent+=" The animated plans come from an independent optimizer capture. It executed the first 1.5, 1.5 and 1.0 seconds of the three final plans.";
     if(changeSource)sourceVideo();
     $("play").disabled=true;
     try{
@@ -193,12 +188,19 @@
     const query=new URLSearchParams(location.search);
     const taskLinks={spoon:"pick_spoon_bowl",cup:"rearrange_blue_cup",pencil:"rearrange_pencil"};
     if(Object.hasOwn(taskLinks,query.get("task"))){
-      state.task=taskLinks[query.get("task")];state.prior=configs[state.task][0];
+      state.task=taskLinks[query.get("task")];
+    }
+    for(const row of window.sharedGTF.ranks){
+      const line=$("sharedRanks").insertRow();
+      const label=document.createElement("th");label.scope="row";label.textContent=row.setting;line.append(label);
+      for(const v of [...Object.values(taskLinks).map(t=>row.tasks[t]),row.worst]){
+        const cell=line.insertCell();cell.textContent=v.toFixed(3);
+        if(row.setting===window.sharedGTF.selected)cell.className="best";
+      }
     }
     makePanels();
-    for(const b of $("tasks").children)b.onclick=()=>{if(state.task===b.dataset.task)return;state.task=b.dataset.task;state.prior=configs[state.task][0];state.commit=0;state.update=1;state.frame=0;select(true)};
+    for(const b of $("tasks").children)b.onclick=()=>{if(state.task===b.dataset.task)return;state.task=b.dataset.task;state.commit=0;state.update=1;state.frame=0;select(true)};
     $("humanView").onchange=()=>{stop();state.source=$("humanView").value;sourceVideo()};
-    $("prior").onchange=()=>{state.prior=$("prior").value;select(false)};
     $("commit").onchange=()=>{state.commit=+$("commit").value;select(false)};
     $("update").oninput=()=>{stop();state.update=+$("update").value;draw()};
     $("time").oninput=()=>{stop();state.frame=+$("time").value;draw()};
@@ -208,9 +210,9 @@
     video.addEventListener("loadeddata",draw);video.addEventListener("seeked",()=>{if(!state.playing&&state.ready)syncVideo((1+state.commit*150+steps()[state.frame])*.01)});
     window.addEventListener("resize",draw);
     window.dashboardState=state;
-    const showFilm=state.task==="rearrange_blue_cup"&&query.get("view")==="film";
+    const showFilm=query.get("view")==="film";
     select(true,!showFilm);
-    if(showFilm)CupFilm.open();
+    if(showFilm)ExecutionFilm.open();
   }
   try{init()}catch(e){$("status").textContent=e.message;$("status").classList.add("error")}
 })();

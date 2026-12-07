@@ -1,20 +1,21 @@
 "use strict";
-const CupFilm = (() => {
+const ExecutionFilm = (() => {
   const el = id => document.getElementById(id);
-  const player = el("cupPlayer"), details = el("cupFilmDetails");
-  const data = window.cupFilmFrames;
-  const methods = [["iid","SPIDER"], ["eigendexplore","EigenDEXplore"], ["forecast","GTF · 16"]];
+  const player = el("executionPlayer"), details = el("executionFilmDetails");
+  let data;
+  const methods = [["iid","SPIDER"], ["eigendexplore","EigenDEXplore"], ["gtf","GTF"]];
   const rows = methods.map(([arm, label]) => {
     const row = el("filmRows").insertRow();
     const heading = document.createElement("th");
     heading.scope = "row";
     heading.textContent = label;
     row.append(heading);
-    return {arm, cells:[row.insertCell(), row.insertCell(), row.insertCell()]};
+    return {arm, heading, cells:[row.insertCell(), row.insertCell(), row.insertCell()]};
   });
   let source = "", planTime = 0, currentFrame = -1;
 
   function show(time) {
+    if (!data || !player.hasAttribute("src")) return;
     const count = data.framesPerSeed;
     const index = Math.max(0, Math.min(count*data.runs.length-1, Math.floor(time*data.fps+1e-6)));
     if (currentFrame === index) return;
@@ -23,7 +24,7 @@ const CupFilm = (() => {
     el("filmSeed").value = String(seedIndex);
     el("filmClock").textContent = ((frame+1)*data.simulatedDt).toFixed(2)+" / 4.00 s in simulation";
     for (const {arm,cells} of rows) {
-      const run = data.runs[seedIndex].methods[arm];
+      const run = data.runs[seedIndex].methods[arm==="gtf"?data.arm:arm];
       const [pos, angle] = run.frames[frame];
       cells[0].textContent = pos.toFixed(1)+" mm";
       cells[1].textContent = angle.toFixed(1)+"°";
@@ -59,14 +60,26 @@ const CupFilm = (() => {
     }
     if (!details.open) player.pause();
   };
-  function select(active, film) {
-    el("cupFilm").hidden = !active;
-    if (active) source = film;
-    else { player.pause(); details.open = false; }
+  function select(task, arm, title, captured) {
+    const next = window.replayFilms[task];
+    if (!next || next.arm!==arm) throw Error("The filmed and selected GTF configurations differ.");
+    if (data===next) return;
+    details.open=false;
+    player.pause();
+    player.removeAttribute("src");
+    player.load();
+    currentFrame=-1;
+    data=next;
+    source="data/"+task+"/comparison.mp4";
+    el("fullFilm").href=source;
+    rows[2].heading.textContent="GTF · "+data.label;
+    el("filmSeed").value="0";
+    el("filmTitle").textContent=title+" · filmed executions";
+    el("filmScope").textContent="Three four-second executions with "+data.label+" and 16 optimizer updates per replan. The skeletons above come from a separate optimizer repeat. For seed 973503, GTF’s whole-episode position RMSE was "+data.runs[0].methods[arm].rmse.toFixed(1)+" mm in the film and "+captured.toFixed(1)+" mm in the repeat.";
   }
   function open() {
     details.open = true;
-    el("cupFilm").scrollIntoView({block:"start"});
+    el("executionFilm").scrollIntoView({block:"start"});
   }
   return {select, open, updateClock};
 })();

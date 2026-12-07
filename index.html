@@ -3,8 +3,9 @@
 <meta name="color-scheme" content="light"><title>Retargeting lab · Optimizer replay</title>
 <link rel="stylesheet" href="dashboard.css">
 <script defer src="three.min.js"></script><script defer src="data/manifest.js"></script>
-<script defer src="data/rearrange_blue_cup/film-frames.js"></script>
-<script defer src="stage.js"></script><script defer src="cup-film.js"></script><script defer src="dashboard.js"></script></head>
+<script defer src="data/shared-study.js"></script>
+<script defer src="data/pick_spoon_bowl/film-frames.js"></script><script defer src="data/rearrange_blue_cup/film-frames.js"></script><script defer src="data/rearrange_pencil/film-frames.js"></script>
+<script defer src="stage.js"></script><script defer src="film.js"></script><script defer src="dashboard.js"></script></head>
 <body><header class="mast"><div class="wrap mast-inner"><div class="brand"><span class="brand-mark" aria-hidden="true">⌁</span> Motion lab</div><span class="mast-rule"></span><span>Human–object interaction</span><a href="study.html">Study notes ↗</a></div></header>
 <main class="wrap"><div class="intro"><div><div class="eyebrow"><i></i> OakInk2 &nbsp; / &nbsp; Right Inspire hand</div><h1>Retargeting under noise<span>.</span></h1><p>Compare how three samplers refine a grasp and where the object lands in simulation.</p></div>
 <nav id="tasks" class="pillset" aria-label="Choose a demonstration"><button data-task="pick_spoon_bowl" aria-pressed="true">Spoon</button><button data-task="rearrange_blue_cup">Cup</button><button data-task="rearrange_pencil">Pencil</button></nav></div>
@@ -17,34 +18,39 @@
 <label class="sample-key skeleton-toggle"><input type="checkbox" id="skeletons" checked> Show skeletons</label></div>
 <div class="controls"><div class="update-control"><div class="control-cap"><label for="update">Optimization update</label><output id="updateValue" for="update"></output></div>
 <input type="range" id="update" min="1" max="16" value="1"><div class="ticks"><span>01</span><span>04</span><span>08</span><span>12</span><span>16</span></div></div>
-<div class="settings"><label class="replan-control">Replan<select id="commit"><option value="0">01 · 0.0 s</option><option value="1">02 · 1.5 s</option><option value="2">03 · 3.0 s</option></select></label><label id="priorWrap">GTF configuration<select id="prior"></select></label>
+<div class="settings"><label class="replan-control">Replan<select id="commit"><option value="0">01 · 0.0 s</option><option value="1">02 · 1.5 s</option><option value="2">03 · 3.0 s</option></select></label><span class="shared-config">Shared GTF setting <strong id="sharedLabel"></strong></span>
 <label id="humanViewWrap">Human reference<select id="humanView"><option value="mocap">Motion capture</option><option value="camera">Camera footage</option></select></label>
 <label>Camera<select id="framing"><option value="follow">Follow grasp</option><option value="wide">Full scene</option></select></label>
 <label>Play through<select id="playAxis"><option value="motion">Motion</option><option value="updates">Updates</option></select></label></div></div>
 <div class="transport"><button id="play" aria-label="Play motion">▶</button><label for="time" id="timeLabel">Into plan</label><input type="range" id="time" min="0" max="299" value="0"><output id="clock"></output><select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5" selected>½×</option><option value="1">1×</option><option value="2">2×</option></select></div>
-<div class="replay-links"><div id="status" role="status">Loading recordings…</div><a id="film" href="spoon-next-goal.mp4" target="_blank" rel="noopener">Watch all three next-goal spoon runs ↗</a></div></section>
+<div class="replay-links"><div id="status" role="status">Loading recordings…</div><a id="film" href="#executionFilm">Compare with the filmed execution</a></div></section>
 
 <section class="metrics"><div class="section-head"><div><div class="eyebrow">Tracking &amp; dynamics</div><h2 id="metricTitle">Optimizer measurements</h2></div><div class="method-key"><span class="iid">SPIDER</span><span class="eigendexplore">EigenDEXplore</span><span class="forecast">GTF</span></div></div>
 <div id="charts" class="charts"></div><p id="scope" class="note"></p></section>
 
-<section id="cupFilm" class="cup-film" hidden>
-<h2>Original blue-cup film</h2>
-<p class="note">The film shows three original four-second executions with 16 updates per replan. The optimizer animation above comes from a separate repeat with seed 973503. In that repeat SPIDER had 9.7 mm whole-episode position RMSE. In the filmed run with the same seed it had 17.1 mm.</p>
-<details id="cupFilmDetails"><summary>Watch the film with its frame measurements</summary>
-<video id="cupPlayer" controls playsinline preload="none" aria-label="Original blue-cup executions for all three seeds"></video>
-<div class="cup-film-controls"><label>Filmed seed <select id="filmSeed"><option value="0">973503</option><option value="1">973504</option><option value="2">973505</option></select></label>
-<button id="matchClock" type="button">Go to optimizer time</button><output id="filmClock"></output></div>
+<section id="executionFilm" class="execution-film">
+<h2 id="filmTitle">Filmed executions</h2>
+<p id="filmScope" class="note"></p>
+<details id="executionFilmDetails"><summary>Watch the film with its frame measurements</summary>
+<video id="executionPlayer" controls playsinline preload="none" aria-label="Executed retargeting trials for all three seeds"></video>
+<div class="execution-film-controls"><label>Filmed seed <select id="filmSeed"><option value="0">973503</option><option value="1">973504</option><option value="2">973505</option></select></label>
+<button id="matchClock" type="button">Go to optimizer time</button><output id="filmClock"></output>
+<a id="fullFilm" target="_blank" rel="noopener">Open video</a></div>
 <div class="table-scroll"><table><thead><tr><th>Method</th><th>Frame position error</th><th>Frame orientation error</th><th>Episode physics cost</th></tr></thead><tbody id="filmRows"></tbody></table></div>
-<p class="note">The film plays at half speed. Each seed occupies eight seconds of video. The two frame errors change as the cup moves. The cost covers that seed’s entire execution.</p>
+<p class="note">The film plays at half speed. Each seed occupies eight seconds of video. The two frame errors change as the object moves. The cost covers that seed’s entire execution.</p>
 </details></section>
 
 <section class="outcomes"><div class="section-head"><div><div class="eyebrow">Matched experiments</div><h2>Executed outcomes</h2></div><div id="budgets" class="pillset" aria-label="Updates per replan"><button data-budget="8">8 updates</button><button data-budget="16" aria-pressed="true">16 updates</button></div></div>
 <p class="note first">Four seconds of physical motion per run. Each value averages the same three optimizer seeds. Lower errors and cost are better.</p>
 <div class="table-scroll"><table><thead><tr><th>Method</th><th>Updates to target¹</th><th>Position RMSE</th><th>Orientation RMSE</th><th>Physics cost</th><th>Grasp + lift</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p class="note">¹ Three seed values. The target is 105% of SPIDER’s final first-replan cost at the selected budget. Each count is the first update that stays at or below the target through the final update. A dash means it was never sustained.</p>
-<p id="finding"></p><p id="replication" hidden></p>
+<p id="finding"></p>
+<details><summary>How the shared GTF setting was chosen</summary>
+<p class="note">All three tasks use the same GTF setting. At 16 updates, we average each metric over three optimizer seeds per task, then divide by SPIDER’s corresponding mean. The task score is the geometric mean of the ratios for object position RMSE, orientation RMSE and physics cost. We select the setting with the lowest worst-task score. A score below 1 improves on SPIDER on this combined measure. These three demonstrations were used for selection.</p>
+<div class="table-scroll"><table><thead><tr><th>GTF setting</th><th>Spoon</th><th>Cup</th><th>Pencil</th><th>Worst task ↓</th></tr></thead><tbody id="sharedRanks"></tbody></table></div>
+</details><p id="replication" hidden></p>
 <details><summary>Inspect seeds and convergence</summary><p class="note">The update count is the first completed update after which first-replan cost stays within 5% of SPIDER’s final cost or lower. All three methods use the same threshold per seed and budget. A dash means the method never sustained it.</p><div class="table-scroll"><table><thead><tr><th>Seed</th><th>Method</th><th>Update reached</th><th>Position</th><th>Orientation</th><th>Cost</th></tr></thead><tbody id="seedRows"></tbody></table></div></details></section>
 <details class="definitions"><summary>Reading the replay and grasp measurements</summary><p>Every optimizer update shows the entire three-second plan, with all 300 physics steps recorded from the updated center evaluation. At each update the solver evaluates 1,024 candidates. The overlay follows eight fixed candidate indices with recorded 17-landmark hands. Each line connects joints from the same hand. The five fingertip trails show the preceding 0.24 seconds within that plan. The target marker tracks the reference object origin. The solid object is simulated. Later replans can extend beyond the demonstration. SPIDER holds its final target pose there and the reference video freezes on its last frame.</p>
-<p>Optimizer curves measure the whole planned horizon. The table uses separate eight- and sixteen-update executions and reports the common stock score. The double object-weight setting changes the planning objective, so its optimizer cost has a different scale. Candidate captures use seed 973503 and the same settings as the scored trials. Repeated runs can diverge in contact.</p>
+<p>Optimizer curves measure the whole planned horizon. The table uses separate eight- and sixteen-update executions and reports the common stock score. Candidate captures use seed 973503 and the same settings as the scored trials. Repeated runs can diverge in contact.</p>
 <p>Grasp + lift is a geometric proxy. The object must rise more than 10 mm above its initial reference height while the thumb and another finger contact it for 100 consecutive milliseconds. The table counts qualifying runs. The optimizer cards apply the same criterion within the current plan interval. “Sustained from U” is the first update after which every remaining plan qualifies. Contact is reconstructed in MuJoCo 4.1 from physical states recorded in MuJoCo 3.7. The fixed sixteen-update budget does not certify mathematical convergence.</p></details>
 </main><footer class="wrap">Motion lab <span>OakInk2 · SPIDER · EigenDEXplore · Grasping the Future</span></footer></body></html>
