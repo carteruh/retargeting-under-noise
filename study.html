@@ -13,12 +13,15 @@
 </head>
 <body>
   <main class="wrap">
-    <a href="index.html">Back to optimizer replay</a>
+    <a href="index.html">Back to synchronized replay</a>
     <h1>Study notes<span>.</span></h1>
     <p>SPIDER, EigenDEXplore and Grasping the Future (GTF) retarget the same human demonstration to a simulated right Inspire hand. The methods differ in how they sample candidate actions. SPIDER uses joint-space noise. EigenDEXplore uses posture PCA. GTF uses forecast trajectories to shape the noise across the fingers and the three-second planning horizon.</p>
-    <h2>Reading the skeletons</h2>
+    <h2>Reading the synchronized replay</h2>
+    <p>The four panels are crops of one frame of the original comparison film. The seed and clock select the four-second execution. The tracking plots use the same recorded simulation states. The physics-cost slider reads the selected execution’s saved optimizer updates for the replan that produced the current frame.</p>
+    <h2>Candidate skeletons</h2>
+    <p>The scored runs saved the executed states and optimizer costs. Candidate landmarks were saved during a separate capture. The <a href="samples.html">sampling viewer</a> shows that capture with its own measurements.</p>
     <p>Each optimizer update evaluates 1,024 candidates. The recorder saved all 17 hand landmarks for eight fixed candidate indices at 100 Hz. Each colored skeleton follows one candidate through the plan. Each fingertip leaves a short trail. The solid hand follows the updated plan. The diamond marks the reference object origin.</p>
-    <p>The optimizer charts measure all 300 steps of the selected plan. The outcomes table measures four seconds of executed motion across three optimizer seeds. Change the budget between 8 and 16 updates per replan to compare those separate runs.</p>
+    <p>The curves in the sampling viewer measure all 300 steps of each updated plan. The outcomes table measures four seconds of executed motion across three optimizer seeds. Use the budget selector in the three-seed table to compare eight and sixteen updates per replan.</p>
     <h2>One GTF setting across the three tasks</h2>
     <p>Every replay uses 16 forecasts conditioned on the current demonstrated frame and the full reference object path. The nominal finger plan follows the reference. Forecast covariance shapes the finger exploration and SPIDER simulates the candidates. Each task’s film and outcomes table use the same three scored executions at the 16-update budget. The skeleton animation uses a separate repeat of the optimizer with seed 973503.</p>
     <p>We compared full-path, next-goal and free forecasts at both 16 and 32 draws. For each task, we divided the setting’s mean position RMSE, orientation RMSE and physics cost by SPIDER’s corresponding means and took the geometric mean. The selected setting minimizes the largest of these three task scores. The replay includes the full six-setting comparison under “How the shared GTF setting was chosen.” These demonstrations were used to select the setting.</p>

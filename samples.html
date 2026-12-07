@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>Retargeting lab · Sampling trajectories</title>
+<link rel="stylesheet" href="dashboard.css?v=film2">
+<script defer src="three.min.js"></script><script defer src="data/manifest.js"></script><script defer src="data/shared-study.js"></script><script defer src="stage.js"></script><script defer src="dashboard.js?v=film2"></script></head>
+<body><header class="mast"><div class="wrap mast-inner"><div class="brand"><span class="brand-mark" aria-hidden="true">⌁</span> Motion lab</div><span class="mast-rule"></span><span>Human–object interaction</span><a href="study.html">Study notes ↗</a></div></header>
+<main class="wrap"><div class="intro"><div><div class="eyebrow"><i></i> OakInk2 &nbsp; / &nbsp; Right Inspire hand</div><h1>Sampling trajectories<span>.</span></h1><p>Explore eight recorded candidate hands at each optimizer update. This separate recording uses seed 973503 and can produce a different grasp from the scored replay.</p></div>
+<nav id="tasks" class="pillset" aria-label="Choose a demonstration"><button data-task="pick_spoon_bowl" aria-pressed="true">Spoon</button><button data-task="rearrange_blue_cup">Cup</button><button data-task="rearrange_pencil">Pencil</button></nav></div>
+
+<section class="viewer"><div class="lab-head"><div><div class="eyebrow light">Independent sampling capture</div><h2 id="taskTitle">Spoon pickup</h2></div>
+<span class="mode">Optimizer · 3 s</span></div>
+<div class="stage-grid"><article class="ref-tile"><div class="panehead"><span class="method-dot ref"></span><b>Human reference</b></div><div class="ref-view"><video id="source" muted playsinline preload="auto"></video><span id="refTime">0.00 s</span></div><div class="scene-foot" id="sourceCaption">OakInk2 right hand and spoon</div></article>
+<div id="panels" class="panel-container"></div></div>
+<div class="legend"><span><i class="solid"></i> <span id="solidLabel">Updated plan</span></span><span class="sample-key"><i class="trail"></i> 8 sampled hand skeletons</span><span class="sample-key">Fingertip trails · past 0.24 s</span><span><i class="diamond"></i> Target object origin</span>
+<label class="sample-key skeleton-toggle"><input type="checkbox" id="skeletons" checked> Show skeletons</label></div>
+<div class="controls"><div class="update-control"><div class="control-cap"><label for="update">Optimization update</label><output id="updateValue" for="update"></output></div>
+<input type="range" id="update" min="1" max="16" value="1"><div class="ticks"><span>01</span><span>04</span><span>08</span><span>12</span><span>16</span></div></div>
+<div class="settings"><label class="replan-control">Replan<select id="commit"><option value="0">01 · 0.0 s</option><option value="1">02 · 1.5 s</option><option value="2">03 · 3.0 s</option></select></label><span class="shared-config">Shared GTF setting <strong id="sharedLabel"></strong></span>
+<label id="humanViewWrap">Human reference<select id="humanView"><option value="mocap">Motion capture</option><option value="camera">Camera footage</option></select></label>
+<label>Camera<select id="framing"><option value="follow">Follow grasp</option><option value="wide">Full scene</option></select></label>
+<label>Play through<select id="playAxis"><option value="motion">Motion</option><option value="updates">Updates</option></select></label></div></div>
+<div class="transport"><button id="play" aria-label="Play motion">▶</button><label for="time" id="timeLabel">Into plan</label><input type="range" id="time" min="0" max="299" value="0"><output id="clock"></output><select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5" selected>½×</option><option value="1">1×</option><option value="2">2×</option></select></div>
+<div class="replay-links"><div id="status" role="status">Loading recordings…</div><a id="backToReplay" href="index.html">Return to scored replay</a></div></section>
+
+<section class="metrics"><div class="section-head"><div><div class="eyebrow">Tracking &amp; dynamics</div><h2 id="metricTitle">Optimizer measurements</h2></div><div class="method-key"><span class="iid">SPIDER</span><span class="eigendexplore">EigenDEXplore</span><span class="forecast">GTF</span></div></div>
+<div id="charts" class="charts"></div><p id="scope" class="note"></p></section>
+
+<details class="definitions"><summary>Reading the replay and grasp measurements</summary><p>Every optimizer update shows the entire three-second plan, with all 300 physics steps recorded from the updated center evaluation. At each update the solver evaluates 1,024 candidates. The overlay follows eight fixed candidate indices with recorded 17-landmark hands. Each line connects joints from the same hand. The five fingertip trails show the preceding 0.24 seconds within that plan. The target marker tracks the reference object origin. The solid object is simulated. Later replans can extend beyond the demonstration. SPIDER holds its final target pose there and the reference video freezes on its last frame.</p>
+<p>Optimizer curves measure the whole planned horizon. Candidate captures use seed 973503 and the same settings as the scored trials. Repeated runs can diverge in contact.</p>
+<p>Grasp + lift is a geometric proxy. The object must rise more than 10 mm above its initial reference height while the thumb and another finger contact it for 100 consecutive milliseconds. The optimizer cards apply the same criterion within the current plan interval. “Sustained from U” is the first update after which every remaining plan qualifies. Contact is reconstructed in MuJoCo 4.1 from physical states recorded in MuJoCo 3.7. The fixed sixteen-update budget does not certify mathematical convergence.</p></details>
+</main><footer class="wrap">Motion lab <span>OakInk2 · SPIDER · EigenDEXplore · Grasping the Future</span></footer></body></html>

@@ -5,3 +5,29 @@
 .execution-film{margin:26px 0;padding:18px 20px;border:1px solid var(--rule);border-radius:12px;background:#fafbf8}.execution-film h2{font-size:22px;letter-spacing:-.8px}.execution-film summary{margin:12px 0}.execution-film video{display:block;width:min(100%,1050px);aspect-ratio:1600/806;margin:12px auto;background:#19201d;border-radius:8px}.execution-film-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0;font-size:13px}.execution-film-controls select,.execution-film-controls button{padding:5px 9px;border:1px solid var(--rule);border-radius:6px;background:white}.execution-film-controls output{font-variant-numeric:tabular-nums;color:var(--muted)}
 
 .shared-config{display:grid;align-content:center;gap:4px;font-size:11px;color:#aebfb6}.shared-config strong{font-size:12px;color:#d7f4e2}.execution-film .note{max-width:100ch}.table-scroll td.best{font-weight:700}
+
+.film-stage{position:relative}
+.frame-source{position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none;opacity:.01}
+.film-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.film-grid canvas{display:block;width:100%;height:auto;aspect-ratio:1;background:#24332e}
+.film-grid .scene-foot{font-variant-numeric:tabular-nums;min-height:29px}
+.seed-picker{display:flex;align-items:center;gap:9px;font-size:12px;color:#c1d2c9}
+.film-analysis{margin-top:26px}
+.film-analysis .section-head output{font:600 14px ui-monospace,monospace;color:#176447}
+.update-inspector{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px}
+.update-inspector label{display:block;font-size:14px;font-weight:600}
+.update-inspector input{width:100%;accent-color:#207a56;margin:10px 0 5px}
+.update-inspector .ticks{color:#64776b}
+.film-analysis a{display:inline-block;margin-top:12px;color:#216448;font-size:13px;text-underline-offset:3px}
+.film-chart svg{width:100%;height:68px;display:block;overflow:visible}
+.film-chart .metric-value{font-size:clamp(12px,1.1vw,17px)}
+.film-chart .metric-value b{font-weight:550}
+.film-axis{display:flex;justify-content:space-between;font:10px ui-monospace,monospace;color:#64776b;padding-top:1px}
+.film-stage .transport output{min-width:13ch}
+@media(max-width:840px){.film-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){
+.film-grid{gap:5px}.film-grid .scene-foot{min-height:22px}.film-chart{display:block}
+.update-inspector{grid-template-columns:1fr;gap:12px}.seed-picker{font-size:10px;gap:5px}.film-stage .transport{flex-wrap:wrap}
+}
+.episode-cost{color:#bdcfc5;font:10px ui-monospace,monospace;padding:0 10px 8px}
+@media(max-width:580px){.episode-cost{font-size:9px;padding:0 5px 5px}}

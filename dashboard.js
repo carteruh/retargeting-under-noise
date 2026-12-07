@@ -18,10 +18,7 @@
   const isActive=(button,value)=>button.setAttribute("aria-pressed",String(value));
   const clock=t=>t.toFixed(2)+" s";
   const curve=(record,metric)=>record.commits[state.commit].map(s=>s[metric]);
-  const threshold=(series,limit)=>{
-    for(let k=1;k<series.length;k++)if(series.slice(k).every(v=>v<=limit))return k;
-    return null;
-  };
+  const taskSlug=task=>({pick_spoon_bowl:"spoon",rearrange_blue_cup:"cup",rearrange_pencil:"pencil"})[task];
   function makePanels(){
     for(const m of methods()){
       const article=document.createElement("article");article.className="tile "+m;
@@ -69,37 +66,6 @@
       const v=chart.values.children[j];v.lastElementChild.textContent=fmt(arr[k],metric);v.setAttribute("aria-label",names[methods()[j]]+" "+fmt(arr[k],metric)+" "+units[metric]);
     });
   }
-  function table(){
-    const budget=state.budget,ms=methods(),rows=records().map(r=>r[budget]);
-    const averages=rows.map(rs=>[0,1,2].map(i=>mean(rs.map(r=>r.score[i]))));
-    const cols=[0,1,2].map(k=>Math.min(...averages.map(a=>a[k])));
-    const bestGrasp=Math.max(...rows.map(rs=>rs.filter(r=>r.score[3]).length));
-    $("rows").replaceChildren();$("seedRows").replaceChildren();
-    for(let j=0;j<3;j++){
-      const tr=document.createElement("tr"),m=ms[j],ng=rows[j].filter(r=>r.score[3]).length;
-      const reached=m==="pose2"?"Different objective":rows[j].map((r,s)=>threshold(r.first,rows[0][s].first[budget]*1.05)??"—").join(" · ");
-      tr.innerHTML='<th scope="row" class="'+m+'"><i class="dot"></i>'+names[m]+(j===2?" · "+subtitles[m]:"")+'</th><td>'+reached+'</td>'+
-        averages[j].map((v,i)=>'<td class="'+(v===cols[i]?"best":"")+'">'+fmt(v,i)+(i===0?" mm":i===1?"°":"")+'</td>').join("")+
-        '<td class="'+(ng===bestGrasp?"best":"")+'">'+ng+' / 3</td>';
-      $("rows").append(tr);
-    }
-    rows[0].forEach((base,s)=>{
-      const limit=base.first[budget]*1.05;
-      ms.forEach((m,j)=>{
-        const v=rows[j][s],tr=document.createElement("tr"),e=m==="pose2"?"Different objective":threshold(v.first,limit);
-        tr.innerHTML='<td>'+String(973503+s)+'</td><td class="'+m+'"><i class="dot"></i>'+names[m]+'</td><td>'+(e??"—")+'</td><td>'+fmt(v.score[0],0)+' mm</td><td>'+fmt(v.score[1],1)+'°</td><td>'+fmt(v.score[2],2)+'</td>';
-        $("seedRows").append(tr);
-      });
-    });
-    const changes=[0,1].map(j=>{const change=(averages[2][2]/averages[j][2]-1)*100;return Math.abs(change).toFixed(1)+"% "+(change<0?"lower":"higher")+" than "+names[ms[j]]});
-    $("finding").textContent="At "+budget+" updates, GTF’s mean executed physics cost is "+changes[0]+" and "+changes[1]+".";
-    const repeat=window.sharedGTF.repeat?.[state.task];
-    $("replication").hidden=budget!==16||!repeat;
-    if(repeat && budget===16){
-      $("replication").textContent="Independent forecast draws · With the same setting and three optimizer seeds, position RMSE was "+fmt(repeat.pos_mm,0)+" mm, orientation RMSE was "+fmt(repeat.ori_deg,1)+"° and physics cost was "+fmt(repeat.cost,2)+".";
-    }
-    for(const b of $("budgets").children)isActive(b,+b.dataset.budget===budget);
-  }
   function stop(){state.playing=false;cancelAnimationFrame(state.raf);video.pause();$("play").textContent="▶";$("play").setAttribute("aria-label","Play "+$("playAxis").value)}
   function syncVideo(t){
     const target=Math.min(3.98,t);
@@ -111,7 +77,6 @@
   function draw(){
     if(!state.ready)return;
     const curves=records(),st=steps()[state.frame],t=(1+st+state.commit*150)*.01;
-    ExecutionFilm.updateClock(t);
     $("time").max=last();$("time").value=state.frame;$("update").value=state.update;
     $("updateValue").textContent=String(state.update).padStart(2,"0")+" / 16";
     $("clock").textContent=clock((st+1)*.01)+" / 3.00 s";
@@ -141,8 +106,8 @@
     $("status").classList.remove("error");$("status").textContent="Loading recorded trajectories…";
     $("taskTitle").textContent=titles[task];
     $("sharedLabel").textContent=configLabels[state.prior];
-    ExecutionFilm.select(task,state.prior,titles[task],d[task].methods[state.prior].executed[0]);
-    $("film").onclick=event=>{event.preventDefault();stop();ExecutionFilm.open()};
+    $("backToReplay").href="index.html?task="+taskSlug(task);
+    if(location.protocol!=="file:")history.replaceState(null,"","?task="+taskSlug(task));
     for(const b of $("tasks").children)isActive(b,b.dataset.task===task);
     $("commit").value=state.commit;
     $("scope").textContent="Position and orientation are RMSE over all 300 steps of the updated three-second plan. Each curve spans 16 updates."+(state.prior==="pose2"?" GTF’s optimizer cost uses double object-pose weight. Use the executed table for a common-cost comparison.":" Physics cost is the recorded three-second center cost.");
@@ -150,7 +115,6 @@
     if(changeSource)sourceVideo();
     $("play").disabled=true;
     try{
-      table();
       const [model,...chunks]=await Promise.all([ReplayStage.load(task+"/scene"),...ms.map(m=>ReplayStage.load(task+"/"+m+"/"+state.commit))]);
       if(stamp!==state.ticket)return;
       panels.forEach((p,j)=>{
@@ -190,14 +154,6 @@
     if(Object.hasOwn(taskLinks,query.get("task"))){
       state.task=taskLinks[query.get("task")];
     }
-    for(const row of window.sharedGTF.ranks){
-      const line=$("sharedRanks").insertRow();
-      const label=document.createElement("th");label.scope="row";label.textContent=row.setting;line.append(label);
-      for(const v of [...Object.values(taskLinks).map(t=>row.tasks[t]),row.worst]){
-        const cell=line.insertCell();cell.textContent=v.toFixed(3);
-        if(row.setting===window.sharedGTF.selected)cell.className="best";
-      }
-    }
     makePanels();
     for(const b of $("tasks").children)b.onclick=()=>{if(state.task===b.dataset.task)return;state.task=b.dataset.task;state.commit=0;state.update=1;state.frame=0;select(true)};
     $("humanView").onchange=()=>{stop();state.source=$("humanView").value;sourceVideo()};
@@ -206,13 +162,10 @@
     $("time").oninput=()=>{stop();state.frame=+$("time").value;draw()};
     $("skeletons").onchange=$("framing").onchange=draw;$("play").onclick=playPause;$("playAxis").onchange=stop;
     $("speed").onchange=()=>{if(state.playing){stop();playPause()}};
-    for(const b of $("budgets").children)b.onclick=()=>{state.budget=+b.dataset.budget;table()};
     video.addEventListener("loadeddata",draw);video.addEventListener("seeked",()=>{if(!state.playing&&state.ready)syncVideo((1+state.commit*150+steps()[state.frame])*.01)});
     window.addEventListener("resize",draw);
     window.dashboardState=state;
-    const showFilm=query.get("view")==="film";
-    select(true,!showFilm);
-    if(showFilm)ExecutionFilm.open();
+    select(true,true);
   }
   try{init()}catch(e){$("status").textContent=e.message;$("status").classList.add("error")}
 })();
