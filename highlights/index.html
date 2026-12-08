@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Measured gains and limits of forecast-guided dexterous retargeting, with synchronized optimizer samples and executed rollouts.">
+  <title>Where forecast-guided retargeting helped · Motion lab</title>
+  <link rel="stylesheet" href="highlights.css">
+  <script defer src="measurements.js"></script><script defer src="highlights.js"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="https://carteruh.github.io/retargeting-under-noise/">Motion lab</a><div>
+  <a href="#sampling">Sampling</a><a href="#executions">Executions</a><a href="#figures">Figures</a></div></nav></header>
+<main class="wrap">
+<div class="hero">
+  <div class="eyebrow">Dexterous retargeting · OakInk2 · Inspire hand</div>
+  <h1>Where forecast-guided<br>retargeting helped</h1>
+  <p class="dek">Spoon pickup gives the clearest evidence of faster planning. On a held-out pouring task, the beaker tracked the demonstration more closely when each planner had eight updates.</p>
+  <div class="hero-actions"><a class="primary" href="#sampling">Watch the optimizer ↓</a><a href="research-figures.pdf">Download the four figures <span aria-hidden="true">↗</span></a></div>
+</div>
+<div class="key-results">
+  <a href="#spoon"><strong>6–9 <small>updates</small></strong><span>GTF sustained the spoon cost target. SPIDER took 10–12.</span></a>
+  <a href="#development"><strong>27.8% <small>lower cost</small></strong><span>Executed spoon pickup at 16 updates, relative to the stronger baseline.</span></a>
+  <a href="#beaker"><strong>22.4% <small>less error</small></strong><span>Executed beaker position at eight updates, relative to the stronger baseline.</span></a>
+</div>
+
+<section id="sampling">
+  <div class="section-top"><div><p class="kicker">Planned motion</p><h2>Watch the noisy hand trajectories</h2></div><button id="explorer" class="light-button">Inspect all 16 updates ↗</button></div>
+  <div class="player">
+    <div class="player-head"><strong>Spoon pickup</strong><span>First decision · 3 s planning horizon</span></div>
+    <video id="sample" src="media/spoon-candidate-rollouts.mp4" poster="media/spoon-candidates.jpg" controls playsinline preload="metadata" aria-label="Reference hand and three methods with sampled hand skeletons at four optimizer updates"></video>
+    <div class="transport"><span>Jump to update</span><div id="sample-chapters" class="seg" aria-label="Sample film chapters"><button data-step="1" aria-pressed="true">1</button><button data-step="4">4</button><button data-step="8">8</button><button data-step="16">16</button></div></div>
+  </div>
+  <p class="caption">Each chapter plays a full three-second proposal horizon. Eight fixed candidate hands are drawn from 1,023 noisy candidates, with a common reference-finger start. The left panel shows synchronized camera footage. The solid hand follows the updated center plan. This sampling capture uses optimizer seed 973503.</p>
+  <p class="method">GTF sees the available human hand frame and the demonstrated object’s future position and orientation. At each MPC decision, 16 forecast hand trajectories are retargeted to robot finger angles. Centering those trajectories gives at most 15 independent directions of variation across fingers and time. Their covariance shapes the finger noise for the optimizer updates that follow. In the shared configuration, native and forecast directions mix at 80/20 power with each candidate’s native noise magnitude. The wrist uses native exploration and the simulated object moves under physics.</p>
+</section>
+
+<section id="executions">
+  <div class="section-top"><div><p class="kicker">Executed motion</p><h2>Compare what the robot actually did</h2></div><a href="media/beaker-4-8-16.mp4">Beaker budget film ↗</a></div>
+  <div class="selectors"><label>Demonstration <select id="task">
+    <optgroup label="Development and additional recordings"><option value="pick_spoon_bowl">Spoon pickup</option><option value="rearrange_blue_cup">Blue cup transfer</option><option value="rearrange_pencil">Pencil repositioning</option><option value="shake_conical_flask">Flask shaking</option><option value="pour_tall_blue_mug">Mug pouring</option><option value="wipe_board">Board wiping · eraser</option></optgroup>
+    <optgroup label="Held-out recordings"><option value="pour_tube">Pouring · beaker</option><option value="rearrange_toothbrush">Toothbrush rearrangement</option><option value="stir_beaker">Stirring · rod</option><option value="uncap_alcohol_burner">Uncapping · burner cap</option></optgroup></select></label>
+    <div><span>Optimizer updates per replan</span><div id="budgets" class="seg" aria-label="Recorded update budgets"></div></div></div>
+  <div class="player"><video id="execution" playsinline controls preload="metadata" aria-label="Synchronized reference, SPIDER, EigenDEXplore and GTF executions"></video></div>
+  <p id="film-caption" class="caption" aria-live="polite"></p>
+  <div class="scroll"><table><caption>Mean over the scored runs</caption><thead><tr><th>Method</th><th>Physics cost ↓</th><th>Position RMSE ↓</th><th>Orientation RMSE ↓</th></tr></thead><tbody id="outcomes"></tbody></table></div>
+  <p id="scope" class="caption"></p>
+</section>
+
+<section id="figures"><p class="kicker">Measurements</p><h2>Four figures for the comparison</h2>
+  <p class="section-lead">The examples were selected after scoring. All four figures use the same full-path, 16-forecast GTF configuration, shared finger initialization and stock scoring weights. Each point or bar averages runs of the named demonstrations.</p>
+  <div class="fig-grid">
+    <article id="spoon"><a href="figures/spoon-updates.pdf"><img src="figures/spoon-updates.png" alt="Spoon planning-cost trajectories and first sustained update for each of three optimizer seeds"></a><h3>Earlier spoon convergence</h3><p>The target was 105% of the same seed’s final SPIDER planning cost, sustained through update 16. GTF reached it at updates 9, 8 and 6. SPIDER took 10, 10 and 12. EigenDEXplore never sustained it. In the separate eight-update executions, spoon position RMSE was 31.6 mm for GTF, 54.8 mm for SPIDER and 58.7 mm for EigenDEXplore. The grasp-and-lift proxy passed on 0/3, 1/3 and 3/3 runs, respectively.</p><div class="links"><a href="figures/spoon-updates.pdf">Vector figure</a><a href="figures/spoon-updates.csv">Per-seed data</a><button data-watch="pick_spoon_bowl" data-budget="8">Watch spoon ↗</button></div></article>
+    <article id="development"><a href="figures/development-cost.pdf"><img src="figures/development-cost.png" alt="Executed cost for all five development tasks and all three methods at 16 updates"></a><h3>Execution gains on spoon and flask</h3><p>GTF had lower mean cost than both baselines on spoon, flask and mug. Spoon and flask each won all three paired seeds. All three methods missed the mug lift. EigenDEXplore led on the eraser, while SPIDER led on pencil cost with this shared setting.</p><p>In the spoon seed with GTF’s largest cost advantage (973505), all three hands lift the spoon. Watch its position in the last second. GTF tracks to 12.7 mm RMSE, versus 19.4 mm for SPIDER and 19.7 mm for EigenDEXplore.</p><div class="links"><a href="figures/development-cost.pdf">Vector figure</a><a href="figures/development-cost.csv">Per-seed data</a><a href="media/five-development.mp4#t=0,11.96">Watch spoon seed 973505 ↗</a><button data-watch="shake_conical_flask" data-budget="16">Watch flask ↗</button></div></article>
+    <article id="beaker"><a href="figures/beaker-budgets.pdf"><img src="figures/beaker-budgets.png" alt="Held-out beaker position error for the three methods at 4, 8 and 16 updates"></a><h3>A held-out win at eight updates</h3><p>GTF tracked the beaker to 34.6 mm and 13.3°, with mean cost 0.0434. SPIDER reached 44.6 mm and 18.3°, EigenDEXplore 114.1 mm and 43.2°. The ordering changed at 16 updates. The same eight-update comparison favored GTF on toothbrush cost and orientation, with just 0.04 mm between GTF and EigenDEXplore on position.</p><div class="links"><a href="figures/beaker-budgets.pdf">Vector figure</a><a href="figures/beaker-budgets.csv">Budget means</a><button data-watch="pour_tube" data-budget="8">Watch beaker ↗</button></div></article>
+    <article id="heldout"><a href="figures/heldout-averages.pdf"><img src="figures/heldout-averages.png" alt="Equal-weight mean executed physics cost across four held-out demonstrations at all update budgets"></a><h3>What generalized across four tasks</h3><p>At eight updates, GTF beat both baselines on cost for two of four demonstrations. At sixteen it did so on zero. All three methods scored 0% strict executed grasp-and-place success at sixteen. In the same-state first-update test, successful proposals averaged 5.13% for GTF, 5.27% for SPIDER and 4.74% for EigenDEXplore.</p><div class="links"><a href="figures/heldout-averages.pdf">Vector figure</a><a href="figures/heldout-averages.csv">Budget means</a><a href="https://carteruh.github.io/retargeting-under-noise/held-out/">Full held-out study ↗</a></div></article>
+  </div>
+</section>
+<section id="settings"><p class="kicker">Conditioning and controls</p><h2>What changed with other priors</h2>
+  <div class="scroll"><table><thead><tr><th>Experiment</th><th>Finding</th><th>Evidence</th></tr></thead><tbody>
+    <tr><th>Blue cup · full path, 16</th><td>Placement RMSE averaged 8.8 mm versus 10.7 for SPIDER and 12.0 for EigenDEXplore. EigenDEXplore had the lowest cost. With a fresh GTF bank, position RMSE was 9.5 mm.</td><td><button data-watch="rearrange_blue_cup" data-budget="16">Watch cup ↗</button></td></tr>
+    <tr><th>Pencil · free forecast, 32</th><td>Mean cost beat both baselines on the original and independent forecast banks, 0.0735 and 0.1117. Position RMSE changed from 16.7 to 71.6 mm on the redraw. This arm freely forecasts the future object.</td><td><a href="https://carteruh.github.io/retargeting-under-noise/history/#pencil">Both films ↗</a></td></tr>
+    <tr><th>Spoon · next object goal, 16</th><td>Position RMSE averaged 17.6 mm, versus 20.1 with the full path, 23.9 for SPIDER and 55.1 for EigenDEXplore. The next-goal film used one forecast bank.</td><td><a href="https://carteruh.github.io/retargeting-under-noise/history/#spoon">Goal-conditioned film ↗</a></td></tr>
+    <tr><th>Forecast count · 16 or 32</th><td>Full-path GTF32 beat SPIDER’s first-plan center cost at update four in 12/15 development pairs. Doubling the bank improved mean executed cost on only one of the five tasks.</td><td><a href="experiments.html#count">Count study ↗</a></td></tr>
+    <tr><th>Refresh · fixed first forecast</th><td>Refreshing the covariance lowered five-task mean cost from 0.09420 to 0.09005. Freezing won 11/15 individual pairs. The arms diverged before the first refresh, limiting attribution.</td><td><a href="experiments.html#refresh">Refresh study ↗</a></td></tr>
+    <tr><th>Historical spoon · additive noise</th><td>At a matched start, the GTF center and a majority of sampled endpoints first met the pose criterion at update 9, versus 13 for SPIDER. The original filmed execution dropped the spoon. That older run used additive noise and an earlier hand observation.</td><td><a href="https://carteruh.github.io/retargeting-under-noise/held-out/spoon-replay.html">Plan and execution ↗</a></td></tr>
+  </tbody></table></div>
+</section>
+<footer><a href="media/five-development.mp4">Five-task development film ↗</a><a href="experiments.html">Conditioning, count and refresh studies</a><a href="measurements.json">Source checksums and plotted means</a></footer>
+</main>
+<dialog id="samples-dialog"><div class="dialog-head"><strong>Recorded candidate trajectories</strong><button id="close" aria-label="Close optimizer replay">Close ×</button></div><iframe id="embed" title="Sampling replay with all 16 optimizer updates on spoon, cup and pencil"></iframe></dialog>
+</body></html>
