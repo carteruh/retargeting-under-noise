@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How this was measured · Six demos, three samplers</title>
+<link rel="stylesheet" href="gallery.css">
+<style>main{max-width:78ch;padding:34px 0 10px}h1{font-size:clamp(36px,4vw,56px)}h2{font-size:26px;margin:26px 0 8px}p,li{font-size:15px;line-height:1.55;color:var(--ink)}ul{padding-left:20px}p+p{margin-top:10px}code{font-size:13px}</style>
+</head><body><main class="wrap">
+<p class="kicker"><a href="index.html">← Back to the gallery</a></p>
+<h1>How this was measured</h1>
+
+<h2>What runs</h2>
+<p>Six OakInk2 tasks, one recorded human demonstration each, retargeted to a simulated right Inspire hand. Every method starts from the same captured simulator state and the same first optimizer center, then runs a four-second closed loop in nominal CPU MuJoCo 3.7: replans at 0, 1.5 and 3 s, executing 150, 150 and 100 steps of 10 ms. Each replan samples 128 hand trajectories (including the unperturbed center) over a 3 s horizon and runs 2 optimizer updates.</p>
+<ul>
+<li><b>SPIDER</b>: stock SPIDER sampling noise, with grasp retention.</li>
+<li><b>EigenDEXplore</b>: static posture-PCA finger noise, with grasp retention.</li>
+<li><b>GTF</b>: finger noise shaped by a forecast of hand motion conditioned on the demonstrated object path, with grasp retention and a cost-shaped covariance update between the two updates.</li>
+</ul>
+<p>Grasp retention: if the optimizer’s weighted-average plan fails the contact test, a sampled plan that passes at equal or lower planning cost replaces it. GTF differs from the baselines in both its forecast-shaped samples and its covariance update, so a difference is not attributable to the forecast alone.</p>
+
+<h2>Measures</h2>
+<ul>
+<li><b>Mean stock cost</b>: SPIDER’s per-step tracking cost (weighted hand and object pose error plus a small velocity term), averaged over the 400 executed steps. Lower is better.</li>
+<li><b>Position / orientation RMSE</b>: object error against the demonstration over the episode.</li>
+<li><b>Grasp held</b>: at least 100 ms with thumb and another finger within 1 mm of the object while it is within 20 mm and 15° of the demonstration. <b>Placed</b>: within 20 mm and 15° for the last 100 ms. <b>Full pass</b>: both, plus half the demonstrated lift where the demonstration lifts. A lower cost does not imply a pass.</li>
+</ul>
+
+<h2>Disclosures</h2>
+<ul>
+<li>The GTF setting (retention plus cost-shaped covariance) and retention for the baselines were selected in earlier comparisons on four of these tasks (beaker, toothbrush, burner cap, stirring rod) with the same three seeds; that setting study used two forecast banks (42 and 43), and this six-task evaluation uses bank 42. Results on those four are therefore not held out. The spoon and pencil runs are new for this gallery.</li>
+<li>One demonstration per task. Three optimizer seeds (973509–973511), paired across methods: same start state and same random numbers. One fixed GTF forecast bank (42). The replay shows seed 973509.</li>
+<li>For the four earlier tasks, every run here reproduces the earlier executed run bit for bit (same state and control hashes, cost and verdicts).</li>
+<li>The archived same-state planning comparisons in the earlier retention gallery start every replan from captured GPU states. They are a separate setup. The “Inspect the optimizer” view here shows the replans inside these executed runs.</li>
+</ul>
+
+<h2>Data and credits</h2>
+<p>Scores, input hashes and camera sources: <a href="provenance.json">provenance.json</a>. Seed-level figure: <a href="summary.png">summary.png</a>.</p>
+<p>Human demonstrations from <a href="https://oakink.net/v2/">OakInk2</a> (Zhan et al., “OakInk2: A Dataset of Bimanual Hands-Object Manipulation in Complex Task Completion”, CVPR 2024), shown as the recorded egocentric camera before retargeting. Rendering uses <a href="vendor/THREE-LICENSE.txt">three.js</a>; see also the <a href="vendor/SPIDER-LICENSE.txt">SPIDER notice</a>.</p>
+</main></body></html>

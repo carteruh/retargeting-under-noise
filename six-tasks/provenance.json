@@ -1,0 +1,1222 @@
+{
+ "tasks": [
+  "pick_spoon_bowl",
+  "rearrange_pencil",
+  "pour_tube",
+  "rearrange_toothbrush",
+  "uncap_alcohol_burner",
+  "stir_beaker"
+ ],
+ "default": "rearrange_toothbrush",
+ "config": {
+  "seeds": [
+   973509,
+   973510,
+   973511
+  ],
+  "filmedSeed": 973509,
+  "bank": 42,
+  "candidates": 128,
+  "updates": 2,
+  "horizon": 300,
+  "steps": 400,
+  "commits": [
+   0,
+   150,
+   300
+  ],
+  "executed": [
+   150,
+   150,
+   100
+  ],
+  "physics": "nominal CPU MuJoCo 3.7.0",
+  "arms": {
+   "spider": {
+    "name": "SPIDER",
+    "proposal": "native",
+    "selection": "retain"
+   },
+   "eigen": {
+    "name": "EigenDEXplore",
+    "proposal": "pca_static",
+    "selection": "retain"
+   },
+   "gtf": {
+    "name": "GTF",
+    "proposal": "gtf_m16",
+    "selection": "cost-both"
+   }
+  }
+ },
+ "results": {
+  "pick_spoon_bowl": {
+   "arms": {
+    "spider": {
+     "cost": 0.059885113877590164,
+     "pos": 23.387552264889077,
+     "ori": 11.596587970311665,
+     "seeds": [
+      {
+       "seed": 973509,
+       "cost": 0.05582305823842413,
+       "pos": 16.17443025506468,
+       "ori": 11.771214512595513,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "c3c2d8958e9bd12d4aa1f10e552583c87b8a8ff79d2494bc9d4b76d29925eb52"
+      },
+      {
+       "seed": 973510,
+       "cost": 0.07036743798285496,
+       "pos": 31.367824495552032,
+       "ori": 12.600382660114343,
+       "grasp": true,
+       "lift": true,
+       "place": true,
+       "passed": true,
+       "qSha": "1a4095e10878c3f7dd018673b2b0c3070cead3c4112a2cb200c08755e27949f7"
+      },
+      {
+       "seed": 973511,
+       "cost": 0.05346484541149141,
+       "pos": 22.62040204405052,
+       "ori": 10.418166738225139,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "30a5dccc2451da63e63ef8a34269426bc1c6ce9248055e70660ed361bf58a19e"
+      }
+     ],
+     "grasp": 3,
+     "place": 1,
+     "passed": 1
+    },
+    "eigen": {
+     "cost": 0.05853331309007528,
+     "pos": 21.344293516907026,
+     "ori": 12.10256386018481,
+     "seeds": [
+      {
+       "seed": 973509,
+       "cost": 0.06662992039310078,
+       "pos": 13.70800773997321,
+       "ori": 14.454355246419189,
+       "grasp": true,
+       "lift": true,
+       "place": true,
+       "passed": true,
+       "qSha": "ca0653c4b1953c57c05a9f5fbfe9eda7d1ef8f7a722d3ec6b2462f8310b1e8f2"
+      },
+      {
+       "seed": 973510,
+       "cost": 0.06079542724356724,
+       "pos": 27.235902145396896,
+       "ori": 12.129524869618788,
+       "grasp": true,
+       "lift": true,
+       "place": true,
+       "passed": true,
+       "qSha": "e89e3a3cd050e5fe994e608329546ebdb8712327c5cd9593c099ea248d07dff8"
+      },
+      {
+       "seed": 973511,
+       "cost": 0.04817459163355782,
+       "pos": 23.08897066535097,
+       "ori": 9.72381146451646,
+       "grasp": true,
+       "lift": true,
+       "place": true,
+       "passed": true,
+       "qSha": "3cf5a50eb5b18c99d3d8a500870e99b872734d4f1b933781529923d9b0c45224"
+      }
+     ],
+     "grasp": 3,
+     "place": 3,
+     "passed": 3
+    },
+    "gtf": {
+     "cost": 0.0631349545236692,
+     "pos": 18.28567326941913,
+     "ori": 13.766374358503016,
+     "seeds": [
+      {
+       "seed": 973509,
+       "cost": 0.07968972930210474,
+       "pos": 19.9676683310542,
+       "ori": 18.64789860993717,
+       "grasp": false,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "d9716006a38719eb362fc13ef9d4bdb4b79e5559d91c72799bb9a33b63f7d425"
+      },
+      {
+       "seed": 973510,
+       "cost": 0.05650066649797922,
+       "pos": 21.1440363656142,
+       "ori": 11.619347838600252,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "62418dc4b6de53116536f8ed673f443e0c4a62a0f1279ea0493889edcf4f93d9"
+      },
+      {
+       "seed": 973511,
+       "cost": 0.05321446777092362,
+       "pos": 13.745315111588997,
+       "ori": 11.03187662697163,
+       "grasp": false,
+       "lift": true,
+       "place": true,
+       "passed": false,
+       "qSha": "15a04eba77035e1bd50057982f5e58ac8f19e519882dcd3d19228811106bbdaa"
+      }
+     ],
+     "grasp": 1,
+     "place": 1,
+     "passed": 0
+    }
+   },
+   "better": "eigen",
+   "vs": {
+    "spider": {
+     "delta": 0.0032498406460790344,
+     "rel": 0.054267921285446,
+     "lowerSeeds": 2
+    },
+    "eigen": {
+     "delta": 0.004601641433593921,
+     "rel": 0.07861576922038549,
+     "lowerSeeds": 1
+    }
+   },
+   "film": true
+  },
+  "rearrange_pencil": {
+   "arms": {
+    "spider": {
+     "cost": 0.10223872678993796,
+     "pos": 26.244141897895982,
+     "ori": 24.419884932981503,
+     "seeds": [
+      {
+       "seed": 973509,
+       "cost": 0.09923723357482922,
+       "pos": 26.994630193027508,
+       "ori": 24.515748754464244,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "a4fbdde0d522bec22d9b69972ad5c268a41ed3713fdfe0b4fb0286f5cac659d2"
+      },
+      {
+       "seed": 973510,
+       "cost": 0.13194037809170686,
+       "pos": 29.338555361772475,
+       "ori": 31.29032620993164,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "867ff2decf7334b221cd9de76f791dcf518c289ec0a81338469f8cf650ce0326"
+      },
+      {
+       "seed": 973511,
+       "cost": 0.07553856870327781,
+       "pos": 22.399240138887965,
+       "ori": 17.453579834548627,
+       "grasp": true,
+       "lift": true,
+       "place": true,
+       "passed": true,
+       "qSha": "8919a17cffd2e6bc9fe5e57a8f8add1a3b6e7052a3fb4070361d8c2b25e399c7"
+      }
+     ],
+     "grasp": 3,
+     "place": 1,
+     "passed": 1
+    },
+    "eigen": {
+     "cost": 0.06193592382434293,
+     "pos": 23.245232283523524,
+     "ori": 13.88260529363969,
+     "seeds": [
+      {
+       "seed": 973509,
+       "cost": 0.07199074257794454,
+       "pos": 20.64759362201797,
+       "ori": 17.047496286563767,
+       "grasp": false,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "1377c76ccd6dd75f443c959a665b7b153a3a89ab98c47b47c1d89957aa0c01d0"
+      },
+      {
+       "seed": 973510,
+       "cost": 0.050900116730313576,
+       "pos": 28.10566358640471,
+       "ori": 10.191745691906348,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "994fe2c14d0d629c5cceda05d2b256cf022c27d7e26184527571e61b3d9e1709"
+      },
+      {
+       "seed": 973511,
+       "cost": 0.06291691216477067,
+       "pos": 20.982439642147888,
+       "ori": 14.408573902448952,
+       "grasp": true,
+       "lift": true,
+       "place": true,
+       "passed": true,
+       "qSha": "f466a24cabb6e16db7ca80b6c0b12efa9b65f40a9034ff163cd6fa307e955570"
+      }
+     ],
+     "grasp": 2,
+     "place": 1,
+     "passed": 1
+    },
+    "gtf": {
+     "cost": 0.06207247742203034,
+     "pos": 31.045827549653847,
+     "ori": 13.214495297876388,
+     "seeds": [
+      {
+       "seed": 973509,
+       "cost": 0.08532694227855529,
+       "pos": 45.62576580035985,
+       "ori": 18.52157697847084,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "518fb576747e4288a823795f9c56fb911fcb49f401858825b820ebfbdef32fc0"
+      },
+      {
+       "seed": 973510,
+       "cost": 0.04691351043405405,
+       "pos": 28.717858651112007,
+       "ori": 9.09316989222499,
+       "grasp": true,
+       "lift": true,
+       "place": true,
+       "passed": true,
+       "qSha": "1d507165b821a94ddb48782748795ca8ec6cf9882e3dd44aacf93763734eda36"
+      },
+      {
+       "seed": 973511,
+       "cost": 0.05397697955348168,
+       "pos": 18.79385819748969,
+       "ori": 12.02873902293333,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "aa1d3a660e29e9b7bbcb69c297e3015d4e396947b87f93eaa2bfa2a87ef3e5ee"
+      }
+     ],
+     "grasp": 3,
+     "place": 1,
+     "passed": 1
+    }
+   },
+   "better": "eigen",
+   "vs": {
+    "spider": {
+     "delta": -0.04016624936790762,
+     "rel": -0.3928672688817234,
+     "lowerSeeds": 3
+    },
+    "eigen": {
+     "delta": 0.00013655359768741104,
+     "rel": 0.0022047559680338225,
+     "lowerSeeds": 2
+    }
+   },
+   "film": true
+  },
+  "pour_tube": {
+   "arms": {
+    "spider": {
+     "cost": 0.031738248751641635,
+     "pos": 18.280481884458226,
+     "ori": 6.397399037028225,
+     "seeds": [
+      {
+       "seed": 973509,
+       "cost": 0.030876477184965733,
+       "pos": 21.134590382767264,
+       "ori": 5.544349898699408,
+       "grasp": true,
+       "lift": true,
+       "place": true,
+       "passed": true,
+       "qSha": "bfec2180df93d5e343f8e03a263e990321dc9f5496ec01ea7401ed8e17dabe17"
+      },
+      {
+       "seed": 973510,
+       "cost": 0.03212014660305222,
+       "pos": 14.5280097981197,
+       "ori": 6.730715577954896,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "c33e0f9b11e0e111331169e8187d5e729d8f5f7bbe013b90e19617e79249cdab"
+      },
+      {
+       "seed": 973511,
+       "cost": 0.03221812246690695,
+       "pos": 19.178845472487716,
+       "ori": 6.91713163443037,
+       "grasp": true,
+       "lift": true,
+       "place": true,
+       "passed": true,
+       "qSha": "ad2247f38de82607040eb24991c1ef17a018eed4d62474d411cd297927ad4f85"
+      }
+     ],
+     "grasp": 3,
+     "place": 2,
+     "passed": 2
+    },
+    "eigen": {
+     "cost": 0.036804092083357415,
+     "pos": 27.252202760827377,
+     "ori": 7.571325737747166,
+     "seeds": [
+      {
+       "seed": 973509,
+       "cost": 0.04193282631767398,
+       "pos": 34.40257574445215,
+       "ori": 7.778485446129943,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "62f153ece0ec06cb645d418cbf552ce543ea6373dc3c61f9fe67d57f4a723fcb"
+      },
+      {
+       "seed": 973510,
+       "cost": 0.0363984522946408,
+       "pos": 24.92199852656771,
+       "ori": 8.375033392760365,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "2960ea2033234e1401d047f68c8e9ee51170474003106869ff626177f2f20653"
+      },
+      {
+       "seed": 973511,
+       "cost": 0.03208099763775745,
+       "pos": 22.432034011462278,
+       "ori": 6.560458374351192,
+       "grasp": true,
+       "lift": true,
+       "place": true,
+       "passed": true,
+       "qSha": "abeaf39818aede28f468d3959ebeb85e0e3a36cae45a279675d1dc196817101a"
+      }
+     ],
+     "grasp": 3,
+     "place": 1,
+     "passed": 1
+    },
+    "gtf": {
+     "cost": 0.042691831642541506,
+     "pos": 27.897053473844238,
+     "ori": 8.0668896541525,
+     "seeds": [
+      {
+       "seed": 973509,
+       "cost": 0.036387350269260946,
+       "pos": 28.585513302121864,
+       "ori": 6.066824385298015,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "c521244929ddae2398d50d488a47dabc53bda7fa432d1996558c37b775f01b70"
+      },
+      {
+       "seed": 973510,
+       "cost": 0.033850494730547284,
+       "pos": 19.518630229668112,
+       "ori": 6.897467103625518,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "0509f36c228757a2a2b87dac2bc45af00a52c4b42212c841040c68f270211901"
+      },
+      {
+       "seed": 973511,
+       "cost": 0.05783764992781628,
+       "pos": 35.58701688974275,
+       "ori": 11.23637747353397,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "4f8c634ba61a5d54dd077364b42d66d7b854d02a5e5744de253cc3c71e29922b"
+      }
+     ],
+     "grasp": 3,
+     "place": 0,
+     "passed": 0
+    }
+   },
+   "better": "spider",
+   "vs": {
+    "spider": {
+     "delta": 0.010953582890899871,
+     "rel": 0.34512247278083685,
+     "lowerSeeds": 0
+    },
+    "eigen": {
+     "delta": 0.005887739559184091,
+     "rel": 0.15997513390220242,
+     "lowerSeeds": 2
+    }
+   },
+   "film": true
+  },
+  "rearrange_toothbrush": {
+   "arms": {
+    "spider": {
+     "cost": 0.1365005757777837,
+     "pos": 30.67963791864389,
+     "ori": 33.65995858714665,
+     "seeds": [
+      {
+       "seed": 973509,
+       "cost": 0.22923951054589684,
+       "pos": 35.078976914070424,
+       "ori": 64.62762210124161,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "5e5f1be17fddd36f87c2e7fbba4db0718fc71423a8aff15cc7403f554a3d8390"
+      },
+      {
+       "seed": 973510,
+       "cost": 0.08071801402539108,
+       "pos": 30.07081041281271,
+       "ori": 16.00258159851317,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "9f7e25adbbe7e4f994ac4b8948dd6d1b88b02b4cebf801439d8dfb815a994d13"
+      },
+      {
+       "seed": 973511,
+       "cost": 0.09954420276206326,
+       "pos": 26.889126429048538,
+       "ori": 20.34967206168516,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "83639193c2f03ed82eda79e3826d8dd7a92c36f1361f845d9424708a412147a2"
+      }
+     ],
+     "grasp": 3,
+     "place": 0,
+     "passed": 0
+    },
+    "eigen": {
+     "cost": 0.0984267385768835,
+     "pos": 27.972878210876484,
+     "ori": 21.161810988198763,
+     "seeds": [
+      {
+       "seed": 973509,
+       "cost": 0.14859407058168783,
+       "pos": 32.16140208892324,
+       "ori": 33.219424931187845,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "61944b64fc4076562351f1b882548cfb00c862c68fd9c0d7b779c0e5ececfdd8"
+      },
+      {
+       "seed": 973510,
+       "cost": 0.08172585270365101,
+       "pos": 24.956018386254275,
+       "ori": 17.37745351615536,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "692fa53ca22654d15d6fff2130ae08b0747042bf1cd584a80cca8c89b781178c"
+      },
+      {
+       "seed": 973511,
+       "cost": 0.06496029244531167,
+       "pos": 26.801214157451945,
+       "ori": 12.888554517253086,
+       "grasp": true,
+       "lift": true,
+       "place": true,
+       "passed": true,
+       "qSha": "46e7e8191e3c2be796a61789a7735f1aa16ebd4db56374a8473827230fa0fa3f"
+      }
+     ],
+     "grasp": 3,
+     "place": 1,
+     "passed": 1
+    },
+    "gtf": {
+     "cost": 0.08901468875931857,
+     "pos": 33.26698149598635,
+     "ori": 18.549807984139502,
+     "seeds": [
+      {
+       "seed": 973509,
+       "cost": 0.07478105174340827,
+       "pos": 21.985748175199685,
+       "ori": 15.493395401516826,
+       "grasp": true,
+       "lift": true,
+       "place": true,
+       "passed": true,
+       "qSha": "4f193639f534139d0bdbe58339945f82b566f9c40f2e127ba287e2c947c2a6c6"
+      },
+      {
+       "seed": 973510,
+       "cost": 0.09437776967642156,
+       "pos": 42.692349347134325,
+       "ori": 18.619240407351686,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "902b647a0243d8a02c50df1076f40eee8827d33ebcbb021dc5f406b7cb408471"
+      },
+      {
+       "seed": 973511,
+       "cost": 0.09788524485812591,
+       "pos": 35.12284696562503,
+       "ori": 21.53678814354999,
+       "grasp": true,
+       "lift": false,
+       "place": false,
+       "passed": false,
+       "qSha": "bbb8e821dcab24cb821101e09be0d7799a68e3757db99f5a3366a9696d5cd1c5"
+      }
+     ],
+     "grasp": 3,
+     "place": 1,
+     "passed": 1
+    }
+   },
+   "better": "eigen",
+   "vs": {
+    "spider": {
+     "delta": -0.04748588701846514,
+     "rel": -0.34788048876636135,
+     "lowerSeeds": 2
+    },
+    "eigen": {
+     "delta": -0.009412049817564924,
+     "rel": -0.09562492828321179,
+     "lowerSeeds": 1
+    }
+   },
+   "film": true
+  },
+  "uncap_alcohol_burner": {
+   "arms": {
+    "spider": {
+     "cost": 0.08685784622871207,
+     "pos": 81.22171916778423,
+     "ori": 13.29365858632836,
+     "seeds": [
+      {
+       "seed": 973509,
+       "cost": 0.09374952834355009,
+       "pos": 87.00497613432249,
+       "ori": 15.531462153368876,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "26f317f630edb0b2a25fc07fff8799f06062d07038ef14ee649196a1bbac9bd0"
+      },
+      {
+       "seed": 973510,
+       "cost": 0.10066409864334698,
+       "pos": 105.03790452413634,
+       "ori": 12.468114985628699,
+       "grasp": false,
+       "lift": false,
+       "place": false,
+       "passed": false,
+       "qSha": "9403d5084ca92e8e85726bb9f1ed55aa40692118334d848c3c729cbcc026b9ce"
+      },
+      {
+       "seed": 973511,
+       "cost": 0.06615991169923911,
+       "pos": 51.622276844893875,
+       "ori": 11.88139861998751,
+       "grasp": true,
+       "lift": false,
+       "place": false,
+       "passed": false,
+       "qSha": "b2f695c35b4cf23e592385f168e16425998d7150f0fe45b50f6842423c143b34"
+      }
+     ],
+     "grasp": 2,
+     "place": 0,
+     "passed": 0
+    },
+    "eigen": {
+     "cost": 0.13319151179728264,
+     "pos": 83.18314508671618,
+     "ori": 34.823925740130505,
+     "seeds": [
+      {
+       "seed": 973509,
+       "cost": 0.2406956641114267,
+       "pos": 102.65997479083192,
+       "ori": 76.51628537200541,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "a6af3835f59b636f8426a5806d01f62b9607477fa63a1bbd9b5164c339d5b2b8"
+      },
+      {
+       "seed": 973510,
+       "cost": 0.09727659610627573,
+       "pos": 95.47715305192095,
+       "ori": 16.388296415711295,
+       "grasp": false,
+       "lift": false,
+       "place": false,
+       "passed": false,
+       "qSha": "1b0f24a7e59287814e46a35523c8d4ddd49f3edf494d4dd25e7e4e7f71d3a469"
+      },
+      {
+       "seed": 973511,
+       "cost": 0.06160227517414552,
+       "pos": 51.412307417395645,
+       "ori": 11.567195432674806,
+       "grasp": true,
+       "lift": false,
+       "place": false,
+       "passed": false,
+       "qSha": "0012c96f239c02a5df55d2d4ff24c1b08d3d1f4d7a4ce1d9b724119c84e17333"
+      }
+     ],
+     "grasp": 2,
+     "place": 0,
+     "passed": 0
+    },
+    "gtf": {
+     "cost": 0.1577136663536677,
+     "pos": 82.48047024965773,
+     "ori": 38.94974547750794,
+     "seeds": [
+      {
+       "seed": 973509,
+       "cost": 0.07376916673780061,
+       "pos": 48.259440637352995,
+       "ori": 20.58312191260505,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "f42265fef258e1a9a4d9235a51ae358c5c77634715101b71d70b59391c4d32a5"
+      },
+      {
+       "seed": 973510,
+       "cost": 0.09061975286191971,
+       "pos": 94.56189673048955,
+       "ori": 11.665793302879822,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "3237b1c8fe4d5da7ff2bb349f3ac5c4e17280ac980bf22cfdf61feeb2db243ec"
+      },
+      {
+       "seed": 973511,
+       "cost": 0.3087520794612828,
+       "pos": 104.62007338113061,
+       "ori": 84.60032121703894,
+       "grasp": true,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "3eda387701642fa2a39e1ea1ce50aa17e2818f8ebc3f473fafbe2001763960df"
+      }
+     ],
+     "grasp": 3,
+     "place": 0,
+     "passed": 0
+    }
+   },
+   "better": "spider",
+   "vs": {
+    "spider": {
+     "delta": 0.07085582012495564,
+     "rel": 0.8157676387505597,
+     "lowerSeeds": 2
+    },
+    "eigen": {
+     "delta": 0.024522154556385067,
+     "rel": 0.184111992014234,
+     "lowerSeeds": 2
+    }
+   },
+   "film": true
+  },
+  "stir_beaker": {
+   "arms": {
+    "spider": {
+     "cost": 0.40334373468969015,
+     "pos": 184.97636211475492,
+     "ori": 75.6609098942269,
+     "seeds": [
+      {
+       "seed": 973509,
+       "cost": 0.5823192475912919,
+       "pos": 364.3391341938442,
+       "ori": 106.0869142619315,
+       "grasp": false,
+       "lift": false,
+       "place": false,
+       "passed": false,
+       "qSha": "6a72fa7acdfe4ed00db8d9cb34afbc3e5272367166d92bfbb5c08e026e637290"
+      },
+      {
+       "seed": 973510,
+       "cost": 0.25881001105399265,
+       "pos": 87.59205648727085,
+       "ori": 48.11776957220566,
+       "grasp": false,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "5c680efdf08a2d45bdd8d1b4bae612e3e9d01f131874781999613731cca03c2f"
+      },
+      {
+       "seed": 973511,
+       "cost": 0.36890194542378596,
+       "pos": 102.99789566314969,
+       "ori": 72.77804584854356,
+       "grasp": false,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "7c28bd9bf537352f17631acf5a40bdf7703939fe46c5914ca16ef98f4aa5073a"
+      }
+     ],
+     "grasp": 0,
+     "place": 0,
+     "passed": 0
+    },
+    "eigen": {
+     "cost": 0.2493480737450909,
+     "pos": 77.56413484544758,
+     "ori": 46.76431462621296,
+     "seeds": [
+      {
+       "seed": 973509,
+       "cost": 0.25067986049474283,
+       "pos": 81.03789233452129,
+       "ori": 46.66224465186013,
+       "grasp": false,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "9c92cb9abdbc7e318fd84a439b13ba711e9c3852a4eb35cd8685282ae3bc7d4e"
+      },
+      {
+       "seed": 973510,
+       "cost": 0.25540816226772106,
+       "pos": 74.12005551595557,
+       "ori": 48.118726351796965,
+       "grasp": false,
+       "lift": false,
+       "place": false,
+       "passed": false,
+       "qSha": "adf72bd6b02818ddcb0d9a2debc8c50a1f27661e3406db8ec205bd770824546c"
+      },
+      {
+       "seed": 973511,
+       "cost": 0.2419561984728088,
+       "pos": 77.53445668586589,
+       "ori": 45.511972874981765,
+       "grasp": false,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "13b6a4d06bb9e38207919494b51f5914ae87e391c03134e282a96291334c0f24"
+      }
+     ],
+     "grasp": 0,
+     "place": 0,
+     "passed": 0
+    },
+    "gtf": {
+     "cost": 0.28386392401122534,
+     "pos": 86.82372054811924,
+     "ori": 54.637421252399825,
+     "seeds": [
+      {
+       "seed": 973509,
+       "cost": 0.35895207646735267,
+       "pos": 103.46063942085966,
+       "ori": 69.96130676540439,
+       "grasp": false,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "0fd74183992b3baaa097c298e3253c8cee2f9127cf36d13ebb58d21ad0aa0bb1"
+      },
+      {
+       "seed": 973510,
+       "cost": 0.24488587685186197,
+       "pos": 74.39862594173742,
+       "ori": 45.98269640755978,
+       "grasp": false,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "148c3896a959a3a80cbf5888e8231969b556ade5efcac7e3c1e82883d7c91a79"
+      },
+      {
+       "seed": 973511,
+       "cost": 0.24775381871446137,
+       "pos": 82.61189628176064,
+       "ori": 47.968260584235296,
+       "grasp": false,
+       "lift": true,
+       "place": false,
+       "passed": false,
+       "qSha": "44117e1c74d9f654b304a424dca51282679f415f79d35f6eb8eb0962f2994c9b"
+      }
+     ],
+     "grasp": 0,
+     "place": 0,
+     "passed": 0
+    }
+   },
+   "better": "eigen",
+   "vs": {
+    "spider": {
+     "delta": -0.1194798106784648,
+     "rel": -0.29622329641586176,
+     "lowerSeeds": 3
+    },
+    "eigen": {
+     "delta": 0.034515850266134435,
+     "rel": 0.13842437099161264,
+     "lowerSeeds": 1
+    }
+   },
+   "film": true
+  }
+ },
+ "overview": {
+  "gtfLowestMeanCost": [
+   "rearrange_toothbrush"
+  ],
+  "meanOfTaskMeans": {
+   "spider": 0.13676070768589263,
+   "eigen": 0.10637327551950544,
+   "gtf": 0.11641525711874212
+  },
+  "passed": {
+   "spider": 4,
+   "eigen": 6,
+   "gtf": 2
+  },
+  "runsPerArm": 18
+ },
+ "defaultRule": "largest mean-cost advantage of GTF over the better baseline among tasks whose filmed seed shows GTF below both baselines",
+ "comparison": {
+  "method": "GTF + retention + cost adaptation",
+  "baselines": "SPIDER and EigenDEXplore, both with retention",
+  "selection": "GTF setting selected on the four previous recordings with 3 pooled seeds and two forecast banks (42 and 43); this six-task evaluation uses bank 42",
+  "endpoint": "actual executed episode on CPU MuJoCo (not planner-predicted cost)",
+  "demonstrations": "one demonstrated motion per task"
+ },
+ "cameras": {
+  "pick_spoon_bowl": {
+   "sequence": "scene_01__A001++seq__b29ee6fc3a226cd716ec__2023-04-27-19-39-19",
+   "camera": "egocentric",
+   "alignment_sha256": "25f62c55e13422db822f6cf9767e99541a2e826fe02addf0f1cb4b57b5d92bc5",
+   "manifest": "results/retargeting-gallery/pick_spoon_bowl",
+   "video": "results/retargeting-gallery/pick_spoon_bowl/reference.mp4",
+   "sha256": "563132e5bff554f44fca700aea9d36ae9f86696d7ad0058f30240f4c36957aac",
+   "codec": "h264",
+   "width": 848,
+   "height": 480,
+   "pix_fmt": "yuv420p",
+   "fps": 50.0,
+   "frames": 200,
+   "duration_s": 4.0
+  },
+  "rearrange_pencil": {
+   "sequence": "scene_02__A001++seq__1c29fc5cfe3b18c6b6ea__2023-04-22-16-25-53",
+   "camera": "egocentric",
+   "alignment_sha256": "2ad76c54b81510ce74c168fabc2a16da7ecddee203b7e95c107f959070526dc6",
+   "manifest": "results/retargeting-gallery/rearrange_pencil",
+   "video": "results/retargeting-gallery/rearrange_pencil/reference.mp4",
+   "sha256": "043901ad1b93bf222228ca2350851a02ada6913d79d2233d4816c0bab256621b",
+   "codec": "h264",
+   "width": 848,
+   "height": 480,
+   "pix_fmt": "yuv420p",
+   "fps": 50.0,
+   "frames": 200,
+   "duration_s": 4.0
+  },
+  "pour_tube": {
+   "sequence": "scene_03__A004++seq__f2d09be48f383f8caf97__2023-04-22-18-52-52",
+   "camera": "egocentric",
+   "alignment_sha256": "42339fcc9350c97dce0153757c5c44f09952d3ecb2a4f0029ff5e56339b2b243",
+   "manifest": "results/retention-gallery/measurements.json",
+   "video": "results/retention-gallery/data/pour_tube/human.mp4",
+   "sha256": "63bd4533ab8666e82d90596d36e830ded7db2e48ef94e8d2cdce5fe0b2507573",
+   "codec": "h264",
+   "width": 848,
+   "height": 480,
+   "pix_fmt": "yuv420p",
+   "fps": 50.0,
+   "frames": 200,
+   "duration_s": 4.0
+  },
+  "rearrange_toothbrush": {
+   "sequence": "scene_04__A008++seq__ff070467cd91f735acab__2023-04-23-11-28-29",
+   "camera": "egocentric",
+   "alignment_sha256": "1f54040013fb3740f40859a5352466e9a35bd62be47c64345a4c996b42541eb8",
+   "manifest": "results/retention-gallery/measurements.json",
+   "video": "results/retention-gallery/data/rearrange_toothbrush/human.mp4",
+   "sha256": "e5b6e0f60e3a2e32378048e5c73b58c2048329984f39ebfb331bdacba137bcda",
+   "codec": "h264",
+   "width": 848,
+   "height": 480,
+   "pix_fmt": "yuv420p",
+   "fps": 50.0,
+   "frames": 200,
+   "duration_s": 4.0
+  },
+  "uncap_alcohol_burner": {
+   "sequence": "scene_03__A007++seq__2bae9f0f317c19cd1b5d__2023-05-15-20-32-31",
+   "camera": "egocentric",
+   "alignment_sha256": "c1ccb3e268ed9732a4dbd0eb0764e3c9c1c57930d1fa366b61ec708efd694aa6",
+   "manifest": "results/retention-gallery/measurements.json",
+   "video": "results/retention-gallery/data/uncap_alcohol_burner/human.mp4",
+   "sha256": "410094a1f3704fddb581d8a51f918e83bfb3614c5614272d62f6fb21b83d58cb",
+   "codec": "h264",
+   "width": 848,
+   "height": 480,
+   "pix_fmt": "yuv420p",
+   "fps": 50.0,
+   "frames": 200,
+   "duration_s": 4.0
+  },
+  "stir_beaker": {
+   "sequence": "scene_01__A005++seq__65ef09f4bf2106cb735d__2023-04-24-20-20-31",
+   "camera": "egocentric",
+   "alignment_sha256": "3710ce83f32a94a081f7f4de97120d8f2168a9525a964d572658c0ce02fe7726",
+   "manifest": "results/retention-gallery/measurements.json",
+   "video": "results/retention-gallery/data/stir_beaker/human.mp4",
+   "sha256": "fb6348115b5aafac148aa10edf302055195bb3e995316e3f596ae36a97dc7aa4",
+   "codec": "h264",
+   "width": 848,
+   "height": 480,
+   "pix_fmt": "yuv420p",
+   "fps": 50.0,
+   "frames": 200,
+   "duration_s": 4.0
+  }
+ },
+ "inputs": {
+  "pick_spoon_bowl": {
+   "mujoco": "3.7.0",
+   "reference_sha256": "ffd86103439f9976e207805cac774bafffd885ad5bd17d7cc5346a3bdebab6a7",
+   "code_sha256": {
+    "tools/export_six_task_gallery.py": "a08d5f7b3993b0d3b08b15d5c1fb1edf7d054bcbfb8819e15ff5427fc52ba33a",
+    "tools/export_retention_replays.py": "f942d3769c496f8a0e218b601aac0181b3383df32e9266d84e8447fdf7478ef9",
+    "tools/causal_branch.py": "0aa66b45339e6343406a854ba98b237bf783b9ffa773f2ac23b6807f569fce91",
+    "tools/causal_sampling.py": "fc61937a1ce16db0ddba1d8dfdbdb2ffa71da38a617254bcb3dbf61586679f47",
+    "tools/contact_proposal.py": "061d2d78a6d1c03f9ebc2ca499d8dab28eab3c89afea37d4edcc57331625c957",
+    "grabdx/forecast_prior.py": "8949289a1d7473f988953793be3a81c1c335603be905ed8b745b355890f2650f"
+   },
+   "initial_state_sha256": "615c47f5e3dad6e3db613c2d582e6d465dbf55c47b47da7799b5ad3453d67e48",
+   "first_center_sha256": "4e52e510d937234cae89ea6224f24e608f52eb07ea34a60f8a5ebc684ac94336",
+   "bank": {
+    "task": "pick_spoon_bowl",
+    "bank": 42,
+    "issues": "development/pick_spoon_bowl/42/issues"
+   },
+   "inputs_sha256": {
+    "scene/pick_spoon_bowl/scene.xml": "daf6dc3da0c1aa6d2a78c25f5da99e81c2d067b0106fdca75d9d1f9f863e9c1b",
+    "scene/pick_spoon_bowl/0/trajectory_kinematic.npz": "ffd86103439f9976e207805cac774bafffd885ad5bd17d7cc5346a3bdebab6a7",
+    "captures/pick_spoon_bowl/checkpoints.npz": "e9a99dccd7bfd57139011df47027440c428e8f13f44af0f894a86092c2e2fadc",
+    "captures/pick_spoon_bowl/episode/trajectory_mjwp.npz": "474e2f1080011f376c672dae0e2dd38e9725a2ae89e53ed69d6fb6cfef9faf6d",
+    "bank42/object_to_hand_000015.npz": "48230f941dfab965c038997b8a1a96011fbbd7f2e5aea985f2dd2bc9b9c97fcb",
+    "bank42/object_to_hand_000060.npz": "1c6a24da99e92da0db822a0213211db987fb9217ab163f26d6b8bdb20203c98f",
+    "bank42/object_to_hand_000104.npz": "2aeeb45e87cc004ce8d8d6a3252eb0e2dad810714939f005155bb87bdf4b4982"
+   }
+  },
+  "rearrange_pencil": {
+   "mujoco": "3.7.0",
+   "reference_sha256": "9303bd29d92892ec9ee5bacec0725048ec99c514d4da29e390e40df45b088bc4",
+   "code_sha256": {
+    "tools/export_six_task_gallery.py": "a08d5f7b3993b0d3b08b15d5c1fb1edf7d054bcbfb8819e15ff5427fc52ba33a",
+    "tools/export_retention_replays.py": "f942d3769c496f8a0e218b601aac0181b3383df32e9266d84e8447fdf7478ef9",
+    "tools/causal_branch.py": "0aa66b45339e6343406a854ba98b237bf783b9ffa773f2ac23b6807f569fce91",
+    "tools/causal_sampling.py": "fc61937a1ce16db0ddba1d8dfdbdb2ffa71da38a617254bcb3dbf61586679f47",
+    "tools/contact_proposal.py": "061d2d78a6d1c03f9ebc2ca499d8dab28eab3c89afea37d4edcc57331625c957",
+    "grabdx/forecast_prior.py": "8949289a1d7473f988953793be3a81c1c335603be905ed8b745b355890f2650f"
+   },
+   "initial_state_sha256": "53abe5dce6fb20ef4f0590754201465b97639a033f4aaf65f731177e99c01e42",
+   "first_center_sha256": "31b0c16f336e0168a8d3c32fa2b2dc4ec9bd5b486129fbb92d7826c434e99658",
+   "bank": {
+    "task": "rearrange_pencil",
+    "bank": 42,
+    "issues": "development/rearrange_pencil/42/issues"
+   },
+   "inputs_sha256": {
+    "scene/rearrange_pencil/scene.xml": "254d5d5e8339de5c8365717d38845a630d99de61e4b36e61c6bfc286cf07afc7",
+    "scene/rearrange_pencil/0/trajectory_kinematic.npz": "9303bd29d92892ec9ee5bacec0725048ec99c514d4da29e390e40df45b088bc4",
+    "captures/rearrange_pencil/checkpoints.npz": "858998c948f5ae942b1565604d5a7406f632688032e4388872775b9fe70b1c69",
+    "captures/rearrange_pencil/episode/trajectory_mjwp.npz": "a0ae3ab4bf1e3df6eaf51b4245acd00e1f26d4111e25a841a864e1290734f12a",
+    "bank42/object_to_hand_000015.npz": "ef9bc28482169e85527435fdd94795302c712da2726fae83f02bbc7bdc0624e7",
+    "bank42/object_to_hand_000060.npz": "fbb63ad219369c4a8b349d22ae2a721697e197e37ecd2e324a64b8eafc9ad7ae",
+    "bank42/object_to_hand_000105.npz": "17986ccd06b5c0a679b7053ee142eb426e467899768f9f888367c124fd3b74b9"
+   }
+  },
+  "pour_tube": {
+   "mujoco": "3.7.0",
+   "reference_sha256": "38f78f26386b79c8a9139543078004dcf328821b8b777962156754f2ecd0453a",
+   "code_sha256": {
+    "tools/export_six_task_gallery.py": "a08d5f7b3993b0d3b08b15d5c1fb1edf7d054bcbfb8819e15ff5427fc52ba33a",
+    "tools/export_retention_replays.py": "f942d3769c496f8a0e218b601aac0181b3383df32e9266d84e8447fdf7478ef9",
+    "tools/causal_branch.py": "0aa66b45339e6343406a854ba98b237bf783b9ffa773f2ac23b6807f569fce91",
+    "tools/causal_sampling.py": "fc61937a1ce16db0ddba1d8dfdbdb2ffa71da38a617254bcb3dbf61586679f47",
+    "tools/contact_proposal.py": "061d2d78a6d1c03f9ebc2ca499d8dab28eab3c89afea37d4edcc57331625c957",
+    "grabdx/forecast_prior.py": "8949289a1d7473f988953793be3a81c1c335603be905ed8b745b355890f2650f"
+   },
+   "initial_state_sha256": "517f212823265f32a30c7b5c9087508a76aa19e0c7bb52cc5826c9860c6620e5",
+   "first_center_sha256": "33ad39975a39a9c04383635bbd700cf187071e4a210ab4dc3b6795d603a5ffa2",
+   "bank": {
+    "task": "pour_tube",
+    "bank": 42,
+    "issues": "banks/pour_tube/42/issues"
+   },
+   "inputs_sha256": {
+    "scene/pour_tube/scene.xml": "aa09fffa73248d02eb3b709ab06ba12d21ea92d09d91f1388e6ba87d8647e733",
+    "scene/pour_tube/0/trajectory_kinematic.npz": "38f78f26386b79c8a9139543078004dcf328821b8b777962156754f2ecd0453a",
+    "captures/pour_tube/checkpoints.npz": "fc02547ac5cac5699a1e257431ee88c389b08d6335695fe54f2274230dfe0179",
+    "captures/pour_tube/episode/trajectory_mjwp.npz": "932419f1fe642aca2827cac25184d1f7763ed7aa5fa1fcf677d8a3c675858345",
+    "bank42/object_to_hand_000015.npz": "2cc1c999f0e6cec8f99c51af1683f868dd4cd41e2532561ec01320f20c03ed03",
+    "bank42/object_to_hand_000060.npz": "7129c5f6be8fb513fb302b513ce2dfb9ffce9c6a50be16df74110d832417ead5",
+    "bank42/object_to_hand_000105.npz": "c648114f044df2cb9b4e9dfb7f665f4c4dddf422223c1a1bea121c42b62f5b35"
+   }
+  },
+  "rearrange_toothbrush": {
+   "mujoco": "3.7.0",
+   "reference_sha256": "96c9e7bf4d45d6a08a075d751d4764f6c416c7a269ed5ab0a9303614e2aadce7",
+   "code_sha256": {
+    "tools/export_six_task_gallery.py": "a08d5f7b3993b0d3b08b15d5c1fb1edf7d054bcbfb8819e15ff5427fc52ba33a",
+    "tools/export_retention_replays.py": "f942d3769c496f8a0e218b601aac0181b3383df32e9266d84e8447fdf7478ef9",
+    "tools/causal_branch.py": "0aa66b45339e6343406a854ba98b237bf783b9ffa773f2ac23b6807f569fce91",
+    "tools/causal_sampling.py": "fc61937a1ce16db0ddba1d8dfdbdb2ffa71da38a617254bcb3dbf61586679f47",
+    "tools/contact_proposal.py": "061d2d78a6d1c03f9ebc2ca499d8dab28eab3c89afea37d4edcc57331625c957",
+    "grabdx/forecast_prior.py": "8949289a1d7473f988953793be3a81c1c335603be905ed8b745b355890f2650f"
+   },
+   "initial_state_sha256": "d7dacf130d93ea7e31ee47ce39c17fcacb5e3e446e23097d1d5ba85cf9532461",
+   "first_center_sha256": "598ab4fd3931c224aac7f6cba55960b848918d1e6e44dfa6b78aae2e3a29ea3a",
+   "bank": {
+    "task": "rearrange_toothbrush",
+    "bank": 42,
+    "issues": "banks/rearrange_toothbrush/42/issues"
+   },
+   "inputs_sha256": {
+    "scene/rearrange_toothbrush/scene.xml": "151b507726789e649267227930029eb42c290043b34e14b2f1d1672f40b5f624",
+    "scene/rearrange_toothbrush/0/trajectory_kinematic.npz": "96c9e7bf4d45d6a08a075d751d4764f6c416c7a269ed5ab0a9303614e2aadce7",
+    "captures/rearrange_toothbrush/checkpoints.npz": "20bf4104e8aad9570220561bc954a1d2bffa37c1f4ac81ea8fb813ec29820a2b",
+    "captures/rearrange_toothbrush/episode/trajectory_mjwp.npz": "e4c90cb21392c76eb05b47966bb218d67d64f111ba8ca6bd568cad97f3e88af9",
+    "bank42/object_to_hand_000015.npz": "b46cf5a02edf57e1306f4f93400f4e6084f6a3f7e159db9be005b16c07dfa719",
+    "bank42/object_to_hand_000060.npz": "cc90f66e161bfa71b4328d248d8828b17d41af68fecbd2b4f8b96e429d651431",
+    "bank42/object_to_hand_000105.npz": "5c88bc5917566488dfb801931b0e0e5ce5ed2fc7e0cbcc83c194a6c130d1564e"
+   }
+  },
+  "uncap_alcohol_burner": {
+   "mujoco": "3.7.0",
+   "reference_sha256": "467b09ec5ff200f1792970739c623bbf595ae4307c13dc9969a872441cc70f58",
+   "code_sha256": {
+    "tools/export_six_task_gallery.py": "a08d5f7b3993b0d3b08b15d5c1fb1edf7d054bcbfb8819e15ff5427fc52ba33a",
+    "tools/export_retention_replays.py": "f942d3769c496f8a0e218b601aac0181b3383df32e9266d84e8447fdf7478ef9",
+    "tools/causal_branch.py": "0aa66b45339e6343406a854ba98b237bf783b9ffa773f2ac23b6807f569fce91",
+    "tools/causal_sampling.py": "fc61937a1ce16db0ddba1d8dfdbdb2ffa71da38a617254bcb3dbf61586679f47",
+    "tools/contact_proposal.py": "061d2d78a6d1c03f9ebc2ca499d8dab28eab3c89afea37d4edcc57331625c957",
+    "grabdx/forecast_prior.py": "8949289a1d7473f988953793be3a81c1c335603be905ed8b745b355890f2650f"
+   },
+   "initial_state_sha256": "3182043e05657359c1b9e536f8257e889dfb00b79be8335c66ba759f378c2151",
+   "first_center_sha256": "2e62b421f2a224deb665771f1f8ae59b3509fa8cc9e5e2a270c56e5a0552bba2",
+   "bank": {
+    "task": "uncap_alcohol_burner",
+    "bank": 42,
+    "issues": "banks/uncap_alcohol_burner/42/issues"
+   },
+   "inputs_sha256": {
+    "scene/uncap_alcohol_burner/scene.xml": "71fcfc680d8716263f00b5e52f0b400555769cdcd3698c9d6ca1ae59de42d9eb",
+    "scene/uncap_alcohol_burner/0/trajectory_kinematic.npz": "467b09ec5ff200f1792970739c623bbf595ae4307c13dc9969a872441cc70f58",
+    "captures/uncap_alcohol_burner/checkpoints.npz": "5e8202bdda188bb08d626909e1ad625c33b3a7713622dd1e57655b81a6a66320",
+    "captures/uncap_alcohol_burner/episode/trajectory_mjwp.npz": "7bf9ff003b839c433a1d5d8064d4c4c97f61dc38b1e46f6daf03d7aa53d44646",
+    "bank42/object_to_hand_000015.npz": "0b922f33642b7538b06a1bcdb6980e3d575a93f18730caf6addc86bd00bcfaa4",
+    "bank42/object_to_hand_000060.npz": "8eff2b86064979e2a3d124d218e44ba387d7afd4318a43223edfc57b04f9d4c7",
+    "bank42/object_to_hand_000105.npz": "3be48f3eaa201804b347faf8595acc3c3b57adfbe36ad2ccc9fe4bb763030111"
+   }
+  },
+  "stir_beaker": {
+   "mujoco": "3.7.0",
+   "reference_sha256": "50175575d6108fa3fd4b7377d5e9e8cff0bf2d2abfb3995b27088cffb27ed0f2",
+   "code_sha256": {
+    "tools/export_six_task_gallery.py": "a08d5f7b3993b0d3b08b15d5c1fb1edf7d054bcbfb8819e15ff5427fc52ba33a",
+    "tools/export_retention_replays.py": "f942d3769c496f8a0e218b601aac0181b3383df32e9266d84e8447fdf7478ef9",
+    "tools/causal_branch.py": "0aa66b45339e6343406a854ba98b237bf783b9ffa773f2ac23b6807f569fce91",
+    "tools/causal_sampling.py": "fc61937a1ce16db0ddba1d8dfdbdb2ffa71da38a617254bcb3dbf61586679f47",
+    "tools/contact_proposal.py": "061d2d78a6d1c03f9ebc2ca499d8dab28eab3c89afea37d4edcc57331625c957",
+    "grabdx/forecast_prior.py": "8949289a1d7473f988953793be3a81c1c335603be905ed8b745b355890f2650f"
+   },
+   "initial_state_sha256": "78b7a7775aa037f2afd3d36e37ea02d4f1fc787ac266683118d827b3376b2c64",
+   "first_center_sha256": "b61a27a82ed3fedd56252c4fac44ee554211ab7199db939cff51ba74e4b44284",
+   "bank": {
+    "task": "stir_beaker",
+    "bank": 42,
+    "issues": "banks/stir_beaker/42/issues"
+   },
+   "inputs_sha256": {
+    "scene/stir_beaker/scene.xml": "8b54af497fdc3f6661861f250378db5281ba72a56d846528c6490b6f8e13caf2",
+    "scene/stir_beaker/0/trajectory_kinematic.npz": "50175575d6108fa3fd4b7377d5e9e8cff0bf2d2abfb3995b27088cffb27ed0f2",
+    "captures/stir_beaker/checkpoints.npz": "9dac697430a9a2030ba3b497c1ef67b9cab5d13e4bd34f44e77b6fd2ecbabf03",
+    "captures/stir_beaker/episode/trajectory_mjwp.npz": "851bd6b55d68926ada0846e987de2f88e943d5f87d2cc709ec9c5d12fbb97514",
+    "bank42/object_to_hand_000015.npz": "49014ea826d42ec75ef2648b6e8af14a437578f6b376ab2041016e88370238bc",
+    "bank42/object_to_hand_000060.npz": "1882a8c80b0ed64c2936323efb5c7ab74a78957f3ea8e2fd903d3721b0030076",
+    "bank42/object_to_hand_000105.npz": "a2bbcdd328e575deb0e56ddc9741119ce21ad62dd5cd45934ef2d3c94456c4c2"
+   }
+  }
+ }
+}

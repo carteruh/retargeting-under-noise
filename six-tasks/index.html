@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six demonstrations, three samplers · Retargeting lab</title>
+<meta name="description" content="One recorded human demonstration per task, retargeted to a simulated robot hand by SPIDER, EigenDEXplore and GTF, executed for four seconds.">
+<link rel="stylesheet" href="gallery.css">
+<script defer src="vendor/three.min.js"></script><script defer src="vendor/stage.js"></script><script defer src="data/results.js"></script><script defer src="gallery.js"></script>
+</head><body><main class="wrap">
+<section class="intro"><div><p class="kicker">Human video → robot hand · OakInk2</p><h1>Six demos, three samplers<span>.</span></h1></div>
+<p class="lead">Each row replays the same four seconds: the recorded human demonstration, then a simulated robot hand driven by SPIDER, EigenDEXplore and GTF from the same starting state.</p></section>
+<div class="tasks" id="tasks" aria-label="Choose a task"></div>
+<section class="workspace" aria-label="Synchronized replay">
+<div class="controlbar">
+<h2 id="task-title">Task</h2>
+<label class="pick">View<select id="mode"><option value="execution">Executed 4 s replay</option><option value="plan">Inspect the optimizer</option></select></label>
+<label class="pick" data-plan>Replan at<select id="replan"><option value="0">0.0 s</option><option value="150">1.5 s</option><option value="300">3.0 s</option></select></label>
+<label class="update" data-plan><span>Update <output id="update-value">2 / 2</output></span><input id="update" type="range" min="1" max="2" value="2" step="1"></label>
+<label class="toggle" data-plan><input id="ghosts" type="checkbox" checked> 8 candidate hands</label></div>
+<div class="stage" id="stage">
+<article class="panel human"><div class="tile-head"><i></i><strong>Human demo</strong><span class="state">Camera</span></div><div class="screen"><video id="human" muted playsinline preload="auto"></video></div><div class="numbers"><b>Recorded OakInk2 video</b><div class="details">Ground truth, before retargeting</div></div></article>
+</div>
+<div id="load-state" role="status" aria-live="polite"></div>
+<div class="transport"><button id="play" type="button" aria-label="Play">▶ Play</button><label class="sr" for="time">Time</label><input id="time" type="range" min="0" max="399" value="0" step="1"><output id="clock">0.01 / 4.00 s</output><select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option></select><button id="full" type="button" aria-label="Full screen">⛶</button></div>
+</section>
+<p class="caption" id="caption"></p>
+<section id="results"><div class="section-head"><div><p class="kicker">Executed 4 s · three paired seeds</p><h2 id="result-title">Results</h2></div><a id="film" href="#" hidden>Four-pane film ↗</a></div>
+<p class="summary" id="finding"></p>
+<div class="table-scroll"><table><thead><tr><th>Method</th><th>Mean stock cost ↓</th><th>Position RMSE ↓</th><th>Orientation RMSE ↓</th><th>Grasp held</th><th>Placed</th><th>Full pass</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="caption" id="note"></p>
+<details><summary>All six tasks</summary><p class="summary" id="overview-finding"></p>
+<div class="table-scroll"><table><thead><tr><th>Task</th><th>SPIDER</th><th>EigenDEXplore</th><th>GTF</th><th>GTF vs better baseline</th><th>Full passes S · E · G</th></tr></thead><tbody id="overview"></tbody></table></div>
+<p class="caption">Mean stock cost per task over three seeds; lower is better. Seed-level values: <a href="summary.png">summary figure</a>.</p></details>
+</section>
+<footer><span>Human demonstrations: <a href="https://oakink.net/v2/">OakInk2</a> (Zhan et al., CVPR 2024) · Inspire right hand · CPU MuJoCo 3.7</span><a href="about.html">How this was measured ↗</a></footer>
+</main></body></html>
