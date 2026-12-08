@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="The historical spoon comparison, with initialization controls, planned versus executed outcomes and the latest-frame follow-up.">
+<title>Spoon replay · Motion lab</title>
+<style>
+:root{--ink:#1d2d32;--muted:#4e6166;--rule:#d7deda;--page:#f2f5f1;--link:#136944;color:var(--ink);background:var(--page);font:15px/1.55 "Inter","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0}h1,h2,h3,p,figure{margin:0}
+a{color:var(--link);text-underline-offset:3px}a:focus-visible,video:focus-visible{outline:3px solid #4ca59a;outline-offset:3px}
+.wrap{width:min(1120px,calc(100% - 7vw));margin:0 auto}
+.mast{background:#fafbf8;border-bottom:1px solid var(--rule)}
+.mast .wrap{height:54px;display:flex;gap:16px;align-items:center;color:var(--muted);font-size:13px}
+.brand{font-weight:700;color:var(--ink);font-size:16px;letter-spacing:-.5px}.mast a{margin-left:auto;color:var(--ink);text-decoration:none}
+.eyebrow{font:600 10px/1.4 "IBM Plex Mono",ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:1.4px;color:#56675f}
+main{padding:34px 0 10px}h1{font-size:clamp(32px,4.4vw,54px);letter-spacing:-.055em;line-height:1.05;margin:8px 0 14px;font-weight:600}
+h2{font-size:clamp(22px,2.6vw,32px);letter-spacing:-.04em;margin:6px 0 10px;font-weight:600}h3{font-size:16px;margin:0 0 6px}
+p,li{max-width:84ch;color:#3d5148}p+p{margin-top:8px}ul{padding-left:20px;margin:10px 0}li+li{margin-top:4px}
+section{margin-top:34px;padding-top:22px;border-top:1px solid var(--rule)}
+.lede{font-size:17px;color:#33473f}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:14px 0}
+.pair>*{min-width:0}
+video,img{display:block;width:100%;height:auto;border-radius:10px}video{background:#19201d}img{background:#fff;border:1px solid var(--rule)}
+figcaption,.small{font-size:13px;color:var(--muted);line-height:1.5;margin-top:8px}
+.scroll{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 9px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left;white-space:normal;min-width:15em}
+thead th{font-size:12px;color:var(--muted);font-weight:600;vertical-align:bottom}tbody tr:last-child td{border-bottom:0}
+.gtf td:first-child{box-shadow:inset 3px 0 #20a276;padding-left:12px}
+.callout{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:14px 0}
+code{font:12.5px ui-monospace,Menlo,monospace;background:#e7ece6;padding:1px 4px;border-radius:4px}
+footer{margin:36px auto 30px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+@media(max-width:800px){.pair{grid-template-columns:1fr}main{padding-top:22px}section{margin-top:26px}}
+</style></head>
+<body><header class="mast"><div class="wrap"><span class="brand">Motion lab</span><span>Spoon replay</span><a href="../">← Dashboard</a></div></header>
+<main class="wrap">
+<div class="eyebrow">Development clip · <code>pick_spoon_bowl</code> · optimizer seed 973500</div>
+<h1>The historical spoon comparison, re-read</h1>
+<p class="lede">GTF found a spoon-lifting plan on update 9. Giving SPIDER the same starting finger commands brought it to the same pose tolerance on update 13. The four-second execution shows where the GTF grasp slipped.</p>
+<p>This is one development clip and one optimizer seed. The spoon clip is outside the held-out evaluation. Scored afterwards with the protocol’s grasp-and-place check, none of the archived runs passes (<a href="#committed">below</a>).</p>
+
+<section id="films"><div class="eyebrow">Historical films · same three runs</div><h2>What was planned, and what was executed</h2>
+<div class="pair">
+<figure><video controls muted playsinline preload="metadata" src="spoon-decision0-update16.mp4" aria-label="Plans at the 0 s decision, update 16: SPIDER, EigenDEXplore and GTF"><a href="spoon-decision0-update16.mp4">Download the decision film</a></video>
+<figcaption><b>Plan at the 0 s decision, update 16 of 16.</b> Left to right: SPIDER and EigenDEXplore from their benchmark start, and GTF (labelled “Ours / object-conditioned” in the film) from the reference fingers. The solid hand and spoon show row 0 of the batch: the center entering update 16, before that update’s final weighted selection. Clouds show all 1,024 simulated candidates. The yellow cross marks the reference spoon origin, and the open circles mark the reference fingertips. <b>Time:</b> “+t s” is time ahead of the decision, from 0.01 to 3.00 s. The file holds 300 frames at 50 frames/s (6.0 s), one per 10 ms step, so it plays at 0.5×. SPIDER commits the first 1.5 s of its selected outgoing plan, which is not guaranteed to equal row 0 even over that prefix. <a href="spoon-decision0-update16.mp4">Video file ↗</a></figcaption></figure>
+<figure><video controls muted playsinline preload="metadata" src="spoon-executed.mp4" aria-label="Executed episodes of the same three runs"><a href="spoon-executed.mp4">Download the executed film</a></video>
+<figcaption><b>Executed episodes, same three runs.</b> Same columns and starts. The in-frame clock shows episode time, from 0 to 4.00 s. The file holds 400 frames at 50 frames/s (8.0 s), so it also plays at 0.5×. The controller replans at 0, 1.5 and 3.0 s. Because this decision is at 0 s, “+1.50 s” in the plan film and 1.50 s here are the same moment. The in-frame cost is the whole-episode physics cost, where lower is better. <a href="spoon-executed.mp4">Video file ↗</a></figcaption></figure>
+</div>
+<figure><img src="spoon-plan-and-execution.png" loading="lazy" alt="Left: center-plan spoon position error at the 3 s horizon endpoint over 16 updates. GTF falls to about 11 mm; SPIDER and EigenDEXplore stay near 110 mm. Right: spoon height at 3.0 s. Update-16 plans: SPIDER 6.1, EigenDEXplore 6.1, GTF 15.9 cm. Executed: 5.8, 5.0 and 0.9 cm. Reference 17.0 cm.">
+<figcaption>Center-plan error at the horizon endpoint, and planned versus executed spoon height at 3.0 s. <a href="spoon-plan-and-execution.png">Full-size figure ↗</a></figcaption></figure>
+</section>
+
+<section id="first-decision"><div class="eyebrow">0 s decision · as measured</div><h2>Matching the starts removes most of the gap</h2>
+<p>A <b>near</b> candidate is one of the update's 1,023 noisy candidates, excluding the center, whose planned spoon pose at the 3 s horizon endpoint is within 20 mm and 15° of the reference. The fresh controls rerun this decision with the same seed and GTF’s reference-finger start. Their first center-plan hand and wrist commands match the historical GTF run exactly, as does the simulated state after step 1.</p>
+<div class="scroll"><table>
+<thead><tr><th>Run and start</th><th>Near, update 8</th><th>Near, update 16</th><th>Center entering update 16</th></tr></thead>
+<tbody>
+<tr class="gtf"><td>GTF, full object path · reference fingers (film)</td><td>200 / 1,023</td><td>1,023 / 1,023</td><td>11.1 mm, 10.2° off</td></tr>
+<tr><td>Stock SPIDER · benchmark start (film)</td><td>0</td><td>0</td><td>109.7 mm, 17.6° off</td></tr>
+<tr><td>EigenDEXplore · benchmark start (film)</td><td>0</td><td>0</td><td>109.9 mm, 17.2° off</td></tr>
+<tr><td>Stock SPIDER · reference fingers (fresh control)</td><td>49</td><td>1,022</td><td>15.8 mm, 5.5° off</td></tr>
+<tr><td>EigenDEXplore · reference fingers (fresh control)</td><td>0</td><td>0</td><td>43.1 mm, 5.9° off</td></tr>
+<tr class="gtf"><td>GTF, archived free comparator · reference fingers (different hand mask)</td><td>391</td><td>1,023</td><td>9.5 mm, 9.4° off</td></tr>
+</tbody></table></div>
+<ul>
+<li>With GTF’s start, stock SPIDER’s center plan improves from 109.7 to 15.8 mm off. That closes 94 of the 99 mm gap to GTF.</li>
+<li>GTF’s remaining edge is speed. From the shared reference-centered start, GTF first has both its center and more than half of its candidates within 20 mm and 15° at update 9 (center 15.8 mm, 13.6° off; 556 near). Stock SPIDER first does so at update 13 (17.4 mm, 5.8° off; 807 near). By update 16 the two are level, at 1,023 and 1,022.</li>
+<li>The free comparator converges faster still (391, then 1,023), but it uses a different hand mask. This film alone therefore cannot credit the speed to conditioning on the full object path.</li>
+</ul>
+<p class="small">Source: <a href="spoon-init-controls.json">spoon-init-controls.json</a> (<code>runs.*[].num_near</code>, <code>endpoint_position_mm</code>, <code>endpoint_angle_deg</code>).</p>
+</section>
+
+<section id="committed"><div class="eyebrow">End of horizon vs committed</div><h2>A good endpoint did not become a grasp</h2>
+<p>The counts above score where a plan puts the spoon at +3 s. The controller commits only the first 1.5 s (150 steps) of its selected outgoing plan, then replans from the state it actually reached. After the 0 s decision, GTF never had another near candidate: none in all 32 batches at 1.5 s and 3.0 s.</p>
+<div class="scroll"><table>
+<thead><tr><th>Run and start</th><th>Planned height at 3 s</th><th>Executed height at 3 s</th><th>Physics cost</th><th>Spoon pos. RMSE</th><th>Spoon ori. RMSE</th></tr></thead>
+<tbody>
+<tr class="gtf"><td>GTF · reference fingers</td><td>15.95 cm</td><td>0.85 cm</td><td>0.2324</td><td>116.6 mm</td><td>50.8°</td></tr>
+<tr><td>Stock SPIDER · benchmark</td><td>6.14 cm</td><td>5.84 cm</td><td>0.1010</td><td>87.9 mm</td><td>18.1°</td></tr>
+<tr><td>EigenDEXplore · benchmark</td><td>6.12 cm</td><td>5.02 cm</td><td>0.1330</td><td>91.6 mm</td><td>28.1°</td></tr>
+<tr><td>Stock SPIDER · reference fingers (not filmed)</td><td>16.00 cm†</td><td>16.69 cm</td><td>0.0958</td><td>16.4 mm</td><td>23.0°</td></tr>
+</tbody></table></div>
+<p class="small">The reference spoon is at 17.03 cm at 3 s. “Planned” is row 0 entering update 16 of the 0 s decision, before the final weighted selection, so it is not the committed plan. RMSEs cover the whole 4 s episode, and lower is better. † From the fresh control rerun. The filmed run’s own planning batches were not saved. Sources: <a href="spoon-replay-measurements.json">spoon-replay-measurements.json</a> (<code>planned</code>, <code>executed_spoon_height_cm_3s</code>, <code>physics_cost</code>) and <a href="spoon-init-controls.json">spoon-init-controls.json</a>.</p>
+<p>From the same start, stock SPIDER lifted the spoon (16.69 cm at 3 s) and GTF dropped it (0.85 cm, 3.6 cm below its starting height).</p>
+<p><b>Contact in the plans.</b> At update 16, all 1,023 GTF candidates on the full spoon path match the planned endpoint criterion, yet none of the 1,023 keeps the thumb and another finger within 1 mm of the spoon for the final ten planned ticks (2.91–3.00 s). At its endpoint, the GTF center entering update 16 has the thumb 7.68 mm from the spoon, while index and middle intersect the spoon collision hull (−2.57 and −2.52 mm).</p>
+<p><b>That count describes grip type, not failure.</b> The kinematic robot reference itself has its thumb 9.70 mm from the spoon at 3 s and never has thumb and another finger within 1 mm on any of its 400 frames. All four held-out reference episodes do reach this criterion. The evidence of failure is the executed drop. Scored with the protocol’s grasp-and-place check, no archived run passes. GTF never has thumb and another finger within 1 mm, and its spoon rises at most 16.5 mm against the reference’s 179.8 mm. These records still do not show why the committed GTF segment failed to hold the spoon.</p>
+<p class="small">Sources: <a href="spoon-planned-contact.json">spoon-planned-contact.json</a> (<code>runs.object_reference_16</code>), <a href="reference-contact-check.json">reference-contact-check.json</a> and <a href="spoon-physical-audit.json">spoon-physical-audit.json</a> (<code>episodes.archive_object-reference</code>). Proximity is geometric and does not measure grip force.</p>
+</section>
+
+<section id="conditioning"><div class="eyebrow">Conditional check</div><h2>Why GTF’s candidates cluster, and the limits of that evidence</h2>
+<p>Holding the hand observation and noise fixed, the archived check compares the forecast when the reference spoon moves against the forecast when the spoon is held at its initial pose. Over the 149 unobserved future hand frames, the moving spoon shifts the forecast hand by <b>98 mm</b> on average (Euclidean) and rotates the fingers by <b>6.7°</b>.</p>
+<div class="callout"><h3>Why it is a likely explanation</h3><p>The forecast clearly reads the object path. Proposals drawn from it are pulled toward hands that follow the reference spoon. That plausibly explains why GTF’s sampled endpoints reach the reference sooner (200 near candidates against 49 at update 8).</p></div>
+<ul>
+<li><b>Narrow measurement.</b> One window on the segment clock (1.5 s, hand seen at episode 1.0 s, feeding the 1.5 s decision rather than the 0 s decision above), 16 draws, forecast seed 42 and one clip.</li>
+<li><b>Sensitivity, not correctness.</b> The check shows that the hand responds to the object input. It does not show that the forecast hand is right or that it makes contact, and the GTF run dropped the spoon.</li>
+<li><b>Privileged input.</b> The object path is the scored reference itself. This is retargeting information, not prediction.</li>
+<li><b>Confound.</b> The free comparator converged faster without the full path.</li>
+<li>Using identical random draws, changing the supplied spoon motion moved the predicted hand by 98.2 mm on average and changed its finger rotations by 6.71°. This measures the forecast’s response to the spoon. All three historical covariance factors had rank 15. <a href="spoon-conditioning-verification.json">Conditioning measurements</a></li>
+</ul>
+</section>
+
+<section id="timing"><div class="eyebrow">Human-frame timing</div><h2>The original forecast saw an older frame</h2>
+<div class="scroll"><table>
+<thead><tr><th>Runs</th><th>Decision at 0 s</th><th>1.5 s</th><th>3.0 s</th><th>Object input</th></tr></thead>
+<tbody>
+<tr><td>Original film (GTF column)</td><td>−0.5 s</td><td>1.0 s</td><td>2.5 s</td><td>full future spoon path</td></tr>
+<tr><td>Follow-up matched runs</td><td>0.0 s</td><td>1.5 s</td><td>2.967 s</td><td>full future spoon path</td></tr>
+</tbody></table></div>
+<p>The table shows the last human hand frame the forecast saw before each decision. The original window ends about 0.5 s before each commit. Newer runs use the latest human frame at or before the commit, plus the full future object trajectory. The held-out protocol uses the same rule. The older window also has a different length, so comparing the two does not isolate the frame choice.</p>
+</section>
+
+<section id="follow-up"><div class="eyebrow">Follow-up · latest frame, matched proposal</div><h2>Same starts, fresh seeds</h2>
+<div class="pair">
+<figure><video controls muted playsinline preload="metadata" src="spoon-matched-executed.mp4" aria-label="Executed episodes on a fresh optimizer seed: SPIDER, EigenDEXplore and GTF full-path, all from the reference fingers"><a href="spoon-matched-executed.mp4">Download the follow-up film</a></video>
+<figcaption><b>Executed episodes, fresh optimizer seed 973503.</b> These are separate runs, not the film above. SPIDER, EigenDEXplore and GTF full-path all start from the reference fingers. GTF’s proposal keeps each particle’s native noise size and mixes native and forecast directions 80/20 in power. The in-frame clock shows episode time, from 0 to 4.00 s, in true time. <a href="spoon-matched-executed.mp4">Video file ↗</a></figcaption></figure>
+<div><div class="scroll"><table>
+<thead><tr><th>Seed · arm</th><th>Cost</th><th>Pos. (mm)</th><th>Ori. (°)</th><th>Fingertip (mm)</th></tr></thead>
+<tbody>
+<tr><td>973503 · SPIDER</td><td>0.07544</td><td>26.2</td><td>17.7</td><td>20.7</td></tr>
+<tr class="gtf"><td>973503 · GTF matched</td><td>0.06363</td><td>32.1</td><td>12.8</td><td>20.2</td></tr>
+<tr><td>973504 · SPIDER</td><td>0.06829</td><td>24.7</td><td>15.3</td><td>20.9</td></tr>
+<tr class="gtf"><td>973504 · GTF matched</td><td>0.06118</td><td>18.7</td><td>12.9</td><td>22.6</td></tr>
+<tr><td>973505 · SPIDER</td><td>0.05708</td><td>20.5</td><td>11.9</td><td>20.6</td></tr>
+<tr class="gtf"><td>973505 · GTF matched</td><td>0.05513</td><td>17.3</td><td>11.5</td><td>21.9</td></tr>
+<tr><td>Mean · SPIDER</td><td>0.06694</td><td>23.8</td><td>15.0</td><td>20.7</td></tr>
+<tr class="gtf"><td>Mean · GTF matched</td><td>0.05998</td><td>22.7</td><td>12.4</td><td>21.6</td></tr>
+<tr><td>Mean · EigenDEXplore</td><td>0.13372</td><td>74.2</td><td>28.4</td><td>47.8</td></tr>
+</tbody></table></div>
+<p class="small">All three arms start from the reference fingers. Lower is better in every column. Fingertip error is kinematic, measured in the spoon frame, and does not confirm contact. With their benchmark starts, the means are SPIDER 0.11474 and EigenDEXplore 0.10557.</p></div>
+</div>
+<ul>
+<li>GTF matched had a lower cost than SPIDER on all three fresh seeds: −0.00696, or −10.4%. On the tuning seeds 973500–973502 the direction reverses, at 0.06686 against 0.06546.</li>
+<li>Its position error was higher on 973503, and its fingertip error was higher on two of the three seeds.</li>
+<li>This is one clip and one forecast bank. “Fresh” means new optimizer seeds, not a held-out clip.</li>
+</ul>
+</section>
+
+<section id="evidence"><div class="eyebrow">Raw evidence</div>
+<p><a href="spoon-plan-and-execution.png">Figure</a> · <a href="spoon-init-controls.json">0 s decision controls</a> · <a href="spoon-replay-measurements.json">Replay measurements, all 144 saved batches</a> · <a href="spoon-planned-contact.json">Planned contact</a> · <a href="spoon-physical-audit.json">Executed grasp-and-place audit</a> · <a href="reference-contact-check.json">Reference contact check</a> ·<a href="spoon-decision0-update16.mp4">Decision film</a> · <a href="spoon-executed.mp4">Executed film</a> · <a href="spoon-matched-executed.mp4">Follow-up film</a></p>
+<p class="small">Settings: 1,024 particles per update, 16 updates per decision, 300-step horizon, decisions at 0, 1.5 and 3.0 s, a 400-step episode at 10 ms, and the OakInk2 right Inspire hand. The reference SHA-256 is <code>ffd86103…ebab6a7</code>.</p>
+</section>
+</main>
+<footer class="wrap">Motion lab · OakInk2 · SPIDER · EigenDEXplore · Grasping the Future · <a href="../">Back to the dashboard</a></footer>
+</body></html>

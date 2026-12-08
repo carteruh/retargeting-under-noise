@@ -1,0 +1,104 @@
+{
+  "task": "pick_spoon_bowl",
+  "seed": 973500,
+  "decision_s": 0,
+  "check": "Each stochastic candidate was checked for thumb and a second finger within 1 mm of the spoon, AND spoon position and orientation within 20 mm / 15 deg of the matching target at every one of its last ten simulated ticks (2.91 to 3.00 s). This diagnoses the planning horizon at one decision; it is a geometric proximity marker, not a force sensor or an executed episode.",
+  "runs": {
+    "object_reference_8": {
+      "endpoint_pose": 200,
+      "pose_ten_consecutive": 138,
+      "two_finger_contact_last_tick": 0,
+      "two_finger_contact_10_ticks": 0,
+      "pose_and_two_finger_contact_10_ticks": 0,
+      "particles": 1023
+    },
+    "object_reference_16": {
+      "endpoint_pose": 1023,
+      "pose_ten_consecutive": 1023,
+      "two_finger_contact_last_tick": 0,
+      "two_finger_contact_10_ticks": 0,
+      "pose_and_two_finger_contact_10_ticks": 0,
+      "particles": 1023
+    },
+    "stock_8": {
+      "endpoint_pose": 0,
+      "pose_ten_consecutive": 0,
+      "two_finger_contact_last_tick": 0,
+      "two_finger_contact_10_ticks": 0,
+      "pose_and_two_finger_contact_10_ticks": 0,
+      "particles": 1023
+    },
+    "stock_16": {
+      "endpoint_pose": 0,
+      "pose_ten_consecutive": 0,
+      "two_finger_contact_last_tick": 0,
+      "two_finger_contact_10_ticks": 0,
+      "pose_and_two_finger_contact_10_ticks": 0,
+      "particles": 1023
+    },
+    "eigen_8": {
+      "endpoint_pose": 0,
+      "pose_ten_consecutive": 0,
+      "two_finger_contact_last_tick": 0,
+      "two_finger_contact_10_ticks": 0,
+      "pose_and_two_finger_contact_10_ticks": 0,
+      "particles": 1023
+    },
+    "eigen_16": {
+      "endpoint_pose": 0,
+      "pose_ten_consecutive": 0,
+      "two_finger_contact_last_tick": 0,
+      "two_finger_contact_10_ticks": 0,
+      "pose_and_two_finger_contact_10_ticks": 0,
+      "particles": 1023
+    },
+    "matched_stock_8": {
+      "endpoint_pose": 49,
+      "pose_ten_consecutive": 38,
+      "two_finger_contact_last_tick": 0,
+      "two_finger_contact_10_ticks": 0,
+      "pose_and_two_finger_contact_10_ticks": 0,
+      "particles": 1023
+    },
+    "matched_stock_16": {
+      "endpoint_pose": 1022,
+      "pose_ten_consecutive": 1019,
+      "two_finger_contact_last_tick": 0,
+      "two_finger_contact_10_ticks": 0,
+      "pose_and_two_finger_contact_10_ticks": 0,
+      "particles": 1023
+    },
+    "matched_eigen_8": {
+      "endpoint_pose": 0,
+      "pose_ten_consecutive": 0,
+      "two_finger_contact_last_tick": 593,
+      "two_finger_contact_10_ticks": 584,
+      "pose_and_two_finger_contact_10_ticks": 0,
+      "particles": 1023
+    },
+    "matched_eigen_16": {
+      "endpoint_pose": 0,
+      "pose_ten_consecutive": 0,
+      "two_finger_contact_last_tick": 490,
+      "two_finger_contact_10_ticks": 455,
+      "pose_and_two_finger_contact_10_ticks": 0,
+      "particles": 1023
+    },
+    "free_ref_8": {
+      "endpoint_pose": 391,
+      "pose_ten_consecutive": 280,
+      "two_finger_contact_last_tick": 0,
+      "two_finger_contact_10_ticks": 0,
+      "pose_and_two_finger_contact_10_ticks": 0,
+      "particles": 1023
+    },
+    "free_ref_16": {
+      "endpoint_pose": 1023,
+      "pose_ten_consecutive": 1023,
+      "two_finger_contact_last_tick": 0,
+      "two_finger_contact_10_ticks": 0,
+      "pose_and_two_finger_contact_10_ticks": 0,
+      "particles": 1023
+    }
+  }
+}

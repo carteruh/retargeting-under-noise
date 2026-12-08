@@ -1,0 +1,83 @@
+{
+  "definition": "Geometry check on the official kinematic robot/object reference before physics retargeting. A thumb geom and a non-thumb finger geom must each be within 1 mm surface distance of the scored object for ten consecutive 10 ms reference frames. Contact points of an original human and contact force are unavailable to this test. Geometry at frame index 300 uses signed distance (negative implies mesh overlap).",
+  "tasks": {
+    "pick_spoon_bowl": {
+      "reference_frames": 400,
+      "thumb_and_other_within_one_mm": 0,
+      "longest_contiguous_ticks": 0,
+      "passes_sustained_geometry": false,
+      "reference_distances_at_three_s_mm": {
+        "thumb": 9.6972,
+        "index": -8.286,
+        "middle": 1.9449,
+        "ring": 20.234,
+        "pinky": 39.0635,
+        "palm": -0.0398
+      },
+      "archived_GTF_center_at_3s_mm": {
+        "thumb": 7.6754,
+        "index": -2.574,
+        "middle": -2.5246,
+        "ring": 16.1146,
+        "pinky": 34.733,
+        "palm": 6.5387
+      }
+    },
+    "pour_tube": {
+      "reference_frames": 400,
+      "thumb_and_other_within_one_mm": 142,
+      "longest_contiguous_ticks": 142,
+      "passes_sustained_geometry": true,
+      "reference_distances_at_three_s_mm": {
+        "thumb": 1.701,
+        "index": -8.008,
+        "middle": -2.0935,
+        "ring": 21.6239,
+        "pinky": 28.8719,
+        "palm": 17.7994
+      }
+    },
+    "rearrange_toothbrush": {
+      "reference_frames": 400,
+      "thumb_and_other_within_one_mm": 33,
+      "longest_contiguous_ticks": 20,
+      "passes_sustained_geometry": true,
+      "reference_distances_at_three_s_mm": {
+        "thumb": 5.4041,
+        "index": -5.2875,
+        "middle": -4.7664,
+        "ring": 5.2004,
+        "pinky": 25.6356,
+        "palm": 29.2837
+      }
+    },
+    "stir_beaker": {
+      "reference_frames": 400,
+      "thumb_and_other_within_one_mm": 170,
+      "longest_contiguous_ticks": 170,
+      "passes_sustained_geometry": true,
+      "reference_distances_at_three_s_mm": {
+        "thumb": -1.5438,
+        "index": -4.8023,
+        "middle": 7.6527,
+        "ring": 36.2587,
+        "pinky": 49.4776,
+        "palm": 40.9509
+      }
+    },
+    "uncap_alcohol_burner": {
+      "reference_frames": 400,
+      "thumb_and_other_within_one_mm": 186,
+      "longest_contiguous_ticks": 186,
+      "passes_sustained_geometry": true,
+      "reference_distances_at_three_s_mm": {
+        "thumb": -7.3823,
+        "index": -3.3977,
+        "middle": -1.5766,
+        "ring": 19.5386,
+        "pinky": 34.8772,
+        "palm": 35.3887
+      }
+    }
+  }
+}

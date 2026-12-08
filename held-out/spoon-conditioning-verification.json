@@ -1,0 +1,76 @@
+{
+  "task": "pick_spoon_bowl",
+  "optimizer_seed": 973500,
+  "reference_source": "matched SPIDER 0/trajectory_kinematic.npz, 100 Hz native reference resampled onto GTF times, terminal pose held",
+  "single_task_single_optimizer_seed": true,
+  "capture_run_costs": {
+    "eigendexplore": 0.133035601968877,
+    "forecast": 0.11192982161883265,
+    "goal-forecast": 0.40694767908426,
+    "goal-iid": 0.0958208117284812,
+    "iid": 0.10098259033402428,
+    "object-reference": 0.2323706015816424
+  },
+  "issues": [
+    {
+      "file": "object_to_hand_000000.npz",
+      "rank": 15,
+      "max_reference_position_error_m": 9.292713798458863e-08,
+      "max_reference_angle_error_rad": 7.036479885160101e-07,
+      "last_observed_hand_s": -0.5
+    },
+    {
+      "file": "object_to_hand_000045.npz",
+      "rank": 15,
+      "max_reference_position_error_m": 9.541398782175747e-08,
+      "max_reference_angle_error_rad": 6.652331819498644e-07,
+      "last_observed_hand_s": 1.0
+    },
+    {
+      "file": "object_to_hand_000090.npz",
+      "rank": 15,
+      "max_reference_position_error_m": 6.828570064953965e-08,
+      "max_reference_angle_error_rad": 5.250081952443799e-07,
+      "last_observed_hand_s": 2.5
+    }
+  ],
+  "reference_sha256": "ffd86103439f9976e207805cac774bafffd885ad5bd17d7cc5346a3bdebab6a7",
+  "goal_center_commits": [
+    {
+      "initial_goal_max_error_rad": 0.0,
+      "native_to_goal_rms_rad": 0.7547240257263184,
+      "selected_goal_rms_rad": 0.07780373096466064
+    },
+    {
+      "initial_goal_max_error_rad": 0.0,
+      "native_to_goal_rms_rad": 0.5372703671455383,
+      "selected_goal_rms_rad": 0.028977276757359505
+    },
+    {
+      "initial_goal_max_error_rad": 0.0,
+      "native_to_goal_rms_rad": 0.5311448574066162,
+      "selected_goal_rms_rad": 0.037650275975465775
+    }
+  ],
+  "paired_counterfactual": {
+    "window_start_segment_s": 1.5,
+    "draws": 16,
+    "seed": 42,
+    "comparison": "reference spoon moves versus spoon held at the same initial pose, identical hand observation and noise",
+    "mean_absolute_right_hand_translation_difference_m": 0.0982225313782692,
+    "mean_right_finger_rotation_difference_degrees": 6.713380809041377
+  },
+  "movie": {
+    "decisions_s": [
+      0,
+      1.5,
+      3
+    ],
+    "updates_per_decision": 16,
+    "horizon_steps": 300,
+    "simulation_dt": 0.01,
+    "candidates": 1024,
+    "candidate_commands": 18,
+    "rendered_timepoints_per_method": 14400
+  }
+}

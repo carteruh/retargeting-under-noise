@@ -1,0 +1,696 @@
+{
+  "task": "pick_spoon_bowl",
+  "decision_s": 0,
+  "optimizer_seed": 973500,
+  "horizon_s": 3,
+  "scored_object": "O02@0030@00002",
+  "target_height_cm": 17.034227558354203,
+  "stochastic_candidates": 1023,
+  "criterion": "Endpoint of each stochastic candidate within 20 mm and 15 degrees of the reference object at 3 s. This measures planned pose only.",
+  "runs": {
+    "SPIDER \u00b7 benchmark": [
+      {
+        "update": 1,
+        "endpoint_position_mm": 170.98230702636002,
+        "endpoint_angle_deg": 66.51010485173362,
+        "endpoint_z_cm": 0.30390177853405476,
+        "num_near": 0
+      },
+      {
+        "update": 2,
+        "endpoint_position_mm": 110.48699528779653,
+        "endpoint_angle_deg": 19.96436562436553,
+        "endpoint_z_cm": 6.076613441109657,
+        "num_near": 0
+      },
+      {
+        "update": 3,
+        "endpoint_position_mm": 108.11287249095412,
+        "endpoint_angle_deg": 19.56798047158768,
+        "endpoint_z_cm": 6.388667970895767,
+        "num_near": 0
+      },
+      {
+        "update": 4,
+        "endpoint_position_mm": 109.3748509159778,
+        "endpoint_angle_deg": 17.65777790934626,
+        "endpoint_z_cm": 6.244396418333054,
+        "num_near": 0
+      },
+      {
+        "update": 5,
+        "endpoint_position_mm": 110.82406025484761,
+        "endpoint_angle_deg": 17.046043239984854,
+        "endpoint_z_cm": 6.06028325855732,
+        "num_near": 0
+      },
+      {
+        "update": 6,
+        "endpoint_position_mm": 110.66166726389167,
+        "endpoint_angle_deg": 17.158139242190952,
+        "endpoint_z_cm": 6.074168533086777,
+        "num_near": 0
+      },
+      {
+        "update": 7,
+        "endpoint_position_mm": 110.25008197324807,
+        "endpoint_angle_deg": 17.50616407215927,
+        "endpoint_z_cm": 6.112857908010483,
+        "num_near": 0
+      },
+      {
+        "update": 8,
+        "endpoint_position_mm": 110.03666068144223,
+        "endpoint_angle_deg": 17.604402168468656,
+        "endpoint_z_cm": 6.135249510407448,
+        "num_near": 0
+      },
+      {
+        "update": 9,
+        "endpoint_position_mm": 109.50380721201084,
+        "endpoint_angle_deg": 17.374634725444253,
+        "endpoint_z_cm": 6.170365959405899,
+        "num_near": 0
+      },
+      {
+        "update": 10,
+        "endpoint_position_mm": 109.37615174166181,
+        "endpoint_angle_deg": 17.41431568025339,
+        "endpoint_z_cm": 6.176306307315826,
+        "num_near": 0
+      },
+      {
+        "update": 11,
+        "endpoint_position_mm": 109.2449421919102,
+        "endpoint_angle_deg": 17.653239743814687,
+        "endpoint_z_cm": 6.18664026260376,
+        "num_near": 0
+      },
+      {
+        "update": 12,
+        "endpoint_position_mm": 109.57090681610524,
+        "endpoint_angle_deg": 17.367688524346743,
+        "endpoint_z_cm": 6.1561353504657745,
+        "num_near": 0
+      },
+      {
+        "update": 13,
+        "endpoint_position_mm": 109.49419215091282,
+        "endpoint_angle_deg": 17.615182683495924,
+        "endpoint_z_cm": 6.161265820264816,
+        "num_near": 0
+      },
+      {
+        "update": 14,
+        "endpoint_position_mm": 109.68842794365331,
+        "endpoint_angle_deg": 17.441138545020294,
+        "endpoint_z_cm": 6.141550838947296,
+        "num_near": 0
+      },
+      {
+        "update": 15,
+        "endpoint_position_mm": 109.62489160710658,
+        "endpoint_angle_deg": 17.588765118156424,
+        "endpoint_z_cm": 6.1454106122255325,
+        "num_near": 0
+      },
+      {
+        "update": 16,
+        "endpoint_position_mm": 109.65278456295437,
+        "endpoint_angle_deg": 17.57205943357686,
+        "endpoint_z_cm": 6.140894815325737,
+        "num_near": 0
+      }
+    ],
+    "EigenDEXplore \u00b7 benchmark": [
+      {
+        "update": 1,
+        "endpoint_position_mm": 170.98247985307728,
+        "endpoint_angle_deg": 66.5099041071475,
+        "endpoint_z_cm": 0.3039016854017973,
+        "num_near": 0
+      },
+      {
+        "update": 2,
+        "endpoint_position_mm": 111.71901006755984,
+        "endpoint_angle_deg": 19.65424809037544,
+        "endpoint_z_cm": 5.939288064837456,
+        "num_near": 0
+      },
+      {
+        "update": 3,
+        "endpoint_position_mm": 108.1403214026027,
+        "endpoint_angle_deg": 19.2393067812217,
+        "endpoint_z_cm": 6.422886252403259,
+        "num_near": 0
+      },
+      {
+        "update": 4,
+        "endpoint_position_mm": 108.65954586394155,
+        "endpoint_angle_deg": 18.428175422336082,
+        "endpoint_z_cm": 6.380543112754822,
+        "num_near": 0
+      },
+      {
+        "update": 5,
+        "endpoint_position_mm": 109.9436027066298,
+        "endpoint_angle_deg": 17.64647496971601,
+        "endpoint_z_cm": 6.159232556819916,
+        "num_near": 0
+      },
+      {
+        "update": 6,
+        "endpoint_position_mm": 110.55838317471473,
+        "endpoint_angle_deg": 17.436345509559217,
+        "endpoint_z_cm": 6.084821000695229,
+        "num_near": 0
+      },
+      {
+        "update": 7,
+        "endpoint_position_mm": 110.26170492506905,
+        "endpoint_angle_deg": 18.024841959732797,
+        "endpoint_z_cm": 6.111463904380798,
+        "num_near": 0
+      },
+      {
+        "update": 8,
+        "endpoint_position_mm": 110.37230495267842,
+        "endpoint_angle_deg": 17.02847866695198,
+        "endpoint_z_cm": 6.086299195885658,
+        "num_near": 0
+      },
+      {
+        "update": 9,
+        "endpoint_position_mm": 110.44711945191787,
+        "endpoint_angle_deg": 16.935648604351304,
+        "endpoint_z_cm": 6.084618344902992,
+        "num_near": 0
+      },
+      {
+        "update": 10,
+        "endpoint_position_mm": 110.23563699297685,
+        "endpoint_angle_deg": 16.975002376015585,
+        "endpoint_z_cm": 6.099178642034531,
+        "num_near": 0
+      },
+      {
+        "update": 11,
+        "endpoint_position_mm": 110.02346415468807,
+        "endpoint_angle_deg": 17.142689089000754,
+        "endpoint_z_cm": 6.114840880036354,
+        "num_near": 0
+      },
+      {
+        "update": 12,
+        "endpoint_position_mm": 109.70856884788073,
+        "endpoint_angle_deg": 17.34246302639635,
+        "endpoint_z_cm": 6.137218698859215,
+        "num_near": 0
+      },
+      {
+        "update": 13,
+        "endpoint_position_mm": 109.73180778099135,
+        "endpoint_angle_deg": 17.33844679447434,
+        "endpoint_z_cm": 6.134021282196045,
+        "num_near": 0
+      },
+      {
+        "update": 14,
+        "endpoint_position_mm": 109.71473772459817,
+        "endpoint_angle_deg": 17.237680461014666,
+        "endpoint_z_cm": 6.134763732552528,
+        "num_near": 0
+      },
+      {
+        "update": 15,
+        "endpoint_position_mm": 109.71655822569213,
+        "endpoint_angle_deg": 17.29887053396916,
+        "endpoint_z_cm": 6.132342666387558,
+        "num_near": 0
+      },
+      {
+        "update": 16,
+        "endpoint_position_mm": 109.88101621386349,
+        "endpoint_angle_deg": 17.16745471579282,
+        "endpoint_z_cm": 6.115897372364998,
+        "num_near": 0
+      }
+    ],
+    "GTF \u00b7 full object path and reference fingers": [
+      {
+        "update": 1,
+        "endpoint_position_mm": 171.74583551156715,
+        "endpoint_angle_deg": 66.76903854600249,
+        "endpoint_z_cm": 0.30379907693713903,
+        "num_near": 1
+      },
+      {
+        "update": 2,
+        "endpoint_position_mm": 106.44225310038873,
+        "endpoint_angle_deg": 24.42325680484148,
+        "endpoint_z_cm": 6.615837663412094,
+        "num_near": 0
+      },
+      {
+        "update": 3,
+        "endpoint_position_mm": 106.60089355428549,
+        "endpoint_angle_deg": 24.66387838038223,
+        "endpoint_z_cm": 6.614349782466888,
+        "num_near": 0
+      },
+      {
+        "update": 4,
+        "endpoint_position_mm": 54.564398296180855,
+        "endpoint_angle_deg": 16.393230549757536,
+        "endpoint_z_cm": 12.053731828927994,
+        "num_near": 0
+      },
+      {
+        "update": 5,
+        "endpoint_position_mm": 43.642736006491525,
+        "endpoint_angle_deg": 14.03115683999195,
+        "endpoint_z_cm": 13.249298930168152,
+        "num_near": 8
+      },
+      {
+        "update": 6,
+        "endpoint_position_mm": 34.131389413682676,
+        "endpoint_angle_deg": 12.695284131429155,
+        "endpoint_z_cm": 14.159242808818817,
+        "num_near": 16
+      },
+      {
+        "update": 7,
+        "endpoint_position_mm": 27.284147474240125,
+        "endpoint_angle_deg": 13.714614944750554,
+        "endpoint_z_cm": 14.75156545639038,
+        "num_near": 44
+      },
+      {
+        "update": 8,
+        "endpoint_position_mm": 21.70535168192825,
+        "endpoint_angle_deg": 13.200884672002216,
+        "endpoint_z_cm": 15.207864344120026,
+        "num_near": 200
+      },
+      {
+        "update": 9,
+        "endpoint_position_mm": 15.842449358538179,
+        "endpoint_angle_deg": 13.64931218404315,
+        "endpoint_z_cm": 15.652793645858765,
+        "num_near": 556
+      },
+      {
+        "update": 10,
+        "endpoint_position_mm": 15.029356765087979,
+        "endpoint_angle_deg": 11.763456379070913,
+        "endpoint_z_cm": 15.659993886947632,
+        "num_near": 866
+      },
+      {
+        "update": 11,
+        "endpoint_position_mm": 13.323656214094111,
+        "endpoint_angle_deg": 11.350376810590854,
+        "endpoint_z_cm": 15.77448695898056,
+        "num_near": 1004
+      },
+      {
+        "update": 12,
+        "endpoint_position_mm": 12.140907038168207,
+        "endpoint_angle_deg": 11.716523069324783,
+        "endpoint_z_cm": 15.877299010753632,
+        "num_near": 1022
+      },
+      {
+        "update": 13,
+        "endpoint_position_mm": 11.81505061123568,
+        "endpoint_angle_deg": 10.05671677705492,
+        "endpoint_z_cm": 15.887938439846039,
+        "num_near": 1023
+      },
+      {
+        "update": 14,
+        "endpoint_position_mm": 11.80386811261316,
+        "endpoint_angle_deg": 10.115381406397441,
+        "endpoint_z_cm": 15.886688232421875,
+        "num_near": 1023
+      },
+      {
+        "update": 15,
+        "endpoint_position_mm": 11.292824337741715,
+        "endpoint_angle_deg": 10.229407563439704,
+        "endpoint_z_cm": 15.93172699213028,
+        "num_near": 1023
+      },
+      {
+        "update": 16,
+        "endpoint_position_mm": 11.085103810710827,
+        "endpoint_angle_deg": 10.21873875907025,
+        "endpoint_z_cm": 15.949966013431549,
+        "num_near": 1023
+      }
+    ],
+    "SPIDER \u00b7 reference fingers": [
+      {
+        "update": 1,
+        "endpoint_position_mm": 171.74591881157522,
+        "endpoint_angle_deg": 66.76935882615106,
+        "endpoint_z_cm": 0.30379940290004015,
+        "num_near": 0
+      },
+      {
+        "update": 2,
+        "endpoint_position_mm": 112.44852382637978,
+        "endpoint_angle_deg": 22.420623634341325,
+        "endpoint_z_cm": 5.892490968108177,
+        "num_near": 0
+      },
+      {
+        "update": 3,
+        "endpoint_position_mm": 111.16481463926633,
+        "endpoint_angle_deg": 20.63008167022882,
+        "endpoint_z_cm": 6.432437896728516,
+        "num_near": 2
+      },
+      {
+        "update": 4,
+        "endpoint_position_mm": 106.31640573110596,
+        "endpoint_angle_deg": 23.90082559936424,
+        "endpoint_z_cm": 6.779710203409195,
+        "num_near": 1
+      },
+      {
+        "update": 5,
+        "endpoint_position_mm": 107.31199284008667,
+        "endpoint_angle_deg": 24.222703275790032,
+        "endpoint_z_cm": 6.801490485668182,
+        "num_near": 3
+      },
+      {
+        "update": 6,
+        "endpoint_position_mm": 37.769302977363516,
+        "endpoint_angle_deg": 7.1057544446828675,
+        "endpoint_z_cm": 14.084741473197937,
+        "num_near": 13
+      },
+      {
+        "update": 7,
+        "endpoint_position_mm": 32.56943192806251,
+        "endpoint_angle_deg": 4.902226299894251,
+        "endpoint_z_cm": 14.6498903632164,
+        "num_near": 34
+      },
+      {
+        "update": 8,
+        "endpoint_position_mm": 28.190225609124717,
+        "endpoint_angle_deg": 5.3689319393608725,
+        "endpoint_z_cm": 15.01927524805069,
+        "num_near": 49
+      },
+      {
+        "update": 9,
+        "endpoint_position_mm": 25.378264244016364,
+        "endpoint_angle_deg": 5.2122301129403334,
+        "endpoint_z_cm": 15.311317145824432,
+        "num_near": 65
+      },
+      {
+        "update": 10,
+        "endpoint_position_mm": 24.650120437224068,
+        "endpoint_angle_deg": 4.947946671645492,
+        "endpoint_z_cm": 15.351401269435883,
+        "num_near": 130
+      },
+      {
+        "update": 11,
+        "endpoint_position_mm": 22.25344992490285,
+        "endpoint_angle_deg": 5.120510801838171,
+        "endpoint_z_cm": 15.55006206035614,
+        "num_near": 249
+      },
+      {
+        "update": 12,
+        "endpoint_position_mm": 20.377552261081004,
+        "endpoint_angle_deg": 5.3349094482090065,
+        "endpoint_z_cm": 15.672676265239716,
+        "num_near": 506
+      },
+      {
+        "update": 13,
+        "endpoint_position_mm": 17.393183566012,
+        "endpoint_angle_deg": 5.775735467952008,
+        "endpoint_z_cm": 15.909227728843689,
+        "num_near": 807
+      },
+      {
+        "update": 14,
+        "endpoint_position_mm": 17.417298453560445,
+        "endpoint_angle_deg": 5.217941998034767,
+        "endpoint_z_cm": 15.875104069709778,
+        "num_near": 979
+      },
+      {
+        "update": 15,
+        "endpoint_position_mm": 16.98495999776664,
+        "endpoint_angle_deg": 5.163111918493353,
+        "endpoint_z_cm": 15.8909872174263,
+        "num_near": 1018
+      },
+      {
+        "update": 16,
+        "endpoint_position_mm": 15.798559404415425,
+        "endpoint_angle_deg": 5.475261118371928,
+        "endpoint_z_cm": 15.999813377857208,
+        "num_near": 1022
+      }
+    ],
+    "EigenDEXplore \u00b7 reference fingers": [
+      {
+        "update": 1,
+        "endpoint_position_mm": 171.745751185819,
+        "endpoint_angle_deg": 66.76892210441252,
+        "endpoint_z_cm": 0.30379912350326777,
+        "num_near": 0
+      },
+      {
+        "update": 2,
+        "endpoint_position_mm": 173.54677356904074,
+        "endpoint_angle_deg": 69.56026659564651,
+        "endpoint_z_cm": 0.1752700307406485,
+        "num_near": 2
+      },
+      {
+        "update": 3,
+        "endpoint_position_mm": 111.11761106477697,
+        "endpoint_angle_deg": 16.66483396339748,
+        "endpoint_z_cm": 6.212363764643669,
+        "num_near": 2
+      },
+      {
+        "update": 4,
+        "endpoint_position_mm": 111.57893908091461,
+        "endpoint_angle_deg": 17.691580827912528,
+        "endpoint_z_cm": 6.200365722179413,
+        "num_near": 0
+      },
+      {
+        "update": 5,
+        "endpoint_position_mm": 109.71649172450292,
+        "endpoint_angle_deg": 17.683490602928714,
+        "endpoint_z_cm": 6.35422095656395,
+        "num_near": 0
+      },
+      {
+        "update": 6,
+        "endpoint_position_mm": 109.74552143832871,
+        "endpoint_angle_deg": 17.93149544238297,
+        "endpoint_z_cm": 6.3579462468624115,
+        "num_near": 0
+      },
+      {
+        "update": 7,
+        "endpoint_position_mm": 170.54609421621308,
+        "endpoint_angle_deg": 69.45310896339632,
+        "endpoint_z_cm": 0.31191264279186726,
+        "num_near": 0
+      },
+      {
+        "update": 8,
+        "endpoint_position_mm": 47.867592994830844,
+        "endpoint_angle_deg": 18.63611831081933,
+        "endpoint_z_cm": 12.774212658405304,
+        "num_near": 0
+      },
+      {
+        "update": 9,
+        "endpoint_position_mm": 45.0336712523111,
+        "endpoint_angle_deg": 13.039698606396719,
+        "endpoint_z_cm": 12.897413969039917,
+        "num_near": 0
+      },
+      {
+        "update": 10,
+        "endpoint_position_mm": 48.93801253851398,
+        "endpoint_angle_deg": 14.503815502202597,
+        "endpoint_z_cm": 12.597115337848663,
+        "num_near": 0
+      },
+      {
+        "update": 11,
+        "endpoint_position_mm": 43.14035997311946,
+        "endpoint_angle_deg": 21.962977136761882,
+        "endpoint_z_cm": 13.040009140968323,
+        "num_near": 0
+      },
+      {
+        "update": 12,
+        "endpoint_position_mm": 43.65491998373252,
+        "endpoint_angle_deg": 10.522265094442753,
+        "endpoint_z_cm": 12.827420234680176,
+        "num_near": 0
+      },
+      {
+        "update": 13,
+        "endpoint_position_mm": 44.56397530826467,
+        "endpoint_angle_deg": 12.655706559605774,
+        "endpoint_z_cm": 12.857221066951752,
+        "num_near": 0
+      },
+      {
+        "update": 14,
+        "endpoint_position_mm": 42.42287941657167,
+        "endpoint_angle_deg": 8.070369774959298,
+        "endpoint_z_cm": 13.058340549468994,
+        "num_near": 0
+      },
+      {
+        "update": 15,
+        "endpoint_position_mm": 42.58974816886809,
+        "endpoint_angle_deg": 7.132630354004621,
+        "endpoint_z_cm": 13.061612844467163,
+        "num_near": 0
+      },
+      {
+        "update": 16,
+        "endpoint_position_mm": 43.13912477213322,
+        "endpoint_angle_deg": 5.907220731292912,
+        "endpoint_z_cm": 13.015443086624146,
+        "num_near": 0
+      }
+    ],
+    "GTF \u00b7 free and reference fingers": [
+      {
+        "update": 1,
+        "endpoint_position_mm": 171.74577170074917,
+        "endpoint_angle_deg": 66.7691506765704,
+        "endpoint_z_cm": 0.30379940290004015,
+        "num_near": 0
+      },
+      {
+        "update": 2,
+        "endpoint_position_mm": 106.06189753928236,
+        "endpoint_angle_deg": 24.046402595787015,
+        "endpoint_z_cm": 6.66341707110405,
+        "num_near": 0
+      },
+      {
+        "update": 3,
+        "endpoint_position_mm": 61.42138009326857,
+        "endpoint_angle_deg": 19.6210818324782,
+        "endpoint_z_cm": 11.23160570859909,
+        "num_near": 1
+      },
+      {
+        "update": 4,
+        "endpoint_position_mm": 169.72773206175663,
+        "endpoint_angle_deg": 68.74748343463227,
+        "endpoint_z_cm": 0.3911891486495733,
+        "num_near": 2
+      },
+      {
+        "update": 5,
+        "endpoint_position_mm": 44.0666077175277,
+        "endpoint_angle_deg": 14.677943550362832,
+        "endpoint_z_cm": 13.182762265205383,
+        "num_near": 14
+      },
+      {
+        "update": 6,
+        "endpoint_position_mm": 33.37659111541136,
+        "endpoint_angle_deg": 13.099135026919294,
+        "endpoint_z_cm": 14.123718440532684,
+        "num_near": 28
+      },
+      {
+        "update": 7,
+        "endpoint_position_mm": 23.666208289355808,
+        "endpoint_angle_deg": 10.774572058435323,
+        "endpoint_z_cm": 14.993366599082947,
+        "num_near": 108
+      },
+      {
+        "update": 8,
+        "endpoint_position_mm": 18.726341605832047,
+        "endpoint_angle_deg": 10.371609687475624,
+        "endpoint_z_cm": 15.369507670402527,
+        "num_near": 391
+      },
+      {
+        "update": 9,
+        "endpoint_position_mm": 15.118266699063051,
+        "endpoint_angle_deg": 10.677378878369932,
+        "endpoint_z_cm": 15.638786554336548,
+        "num_near": 748
+      },
+      {
+        "update": 10,
+        "endpoint_position_mm": 12.383159475685849,
+        "endpoint_angle_deg": 10.268289950594879,
+        "endpoint_z_cm": 15.861152112483978,
+        "num_near": 1006
+      },
+      {
+        "update": 11,
+        "endpoint_position_mm": 10.581787876226102,
+        "endpoint_angle_deg": 9.16606312279904,
+        "endpoint_z_cm": 16.03607088327408,
+        "num_near": 1022
+      },
+      {
+        "update": 12,
+        "endpoint_position_mm": 10.563369464063111,
+        "endpoint_angle_deg": 11.240866303000173,
+        "endpoint_z_cm": 16.04609042406082,
+        "num_near": 1023
+      },
+      {
+        "update": 13,
+        "endpoint_position_mm": 10.41077297268481,
+        "endpoint_angle_deg": 10.310999682210978,
+        "endpoint_z_cm": 16.05028808116913,
+        "num_near": 1023
+      },
+      {
+        "update": 14,
+        "endpoint_position_mm": 10.589501847483652,
+        "endpoint_angle_deg": 10.05447909612531,
+        "endpoint_z_cm": 16.025273501873016,
+        "num_near": 1023
+      },
+      {
+        "update": 15,
+        "endpoint_position_mm": 10.003641668005825,
+        "endpoint_angle_deg": 9.740137034596987,
+        "endpoint_z_cm": 16.130641102790833,
+        "num_near": 1023
+      },
+      {
+        "update": 16,
+        "endpoint_position_mm": 9.539057775576737,
+        "endpoint_angle_deg": 9.422419985661417,
+        "endpoint_z_cm": 16.145159304142,
+        "num_near": 1023
+      }
+    ]
+  }
+}
