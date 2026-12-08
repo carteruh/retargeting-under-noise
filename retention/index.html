@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeping the grasp · Retargeting lab</title>
+<meta name="description" content="Replay grasp retention in action. Synchronized human reference and robot rollouts across four challenging dexterous retargeting tasks.">
+<link rel="stylesheet" href="retention.css"><script defer src="vendor/three.min.js"></script><script defer src="vendor/stage.js"></script><script defer src="outcomes.js"></script><script defer src="retention.js"></script>
+</head><body><header><nav class="wrap"><a class="brand" href="#top"><i></i> Motion lab</a><div><a href="#replay">Replay</a><a href="#evidence">Results</a><a id="earlier" href="../highlights/">Earlier experiments ↗</a></div></nav></header>
+<main class="wrap" id="top">
+<section class="intro"><div><p class="kicker"><span></span> Dexterous retargeting / OakInk2</p><h1>Keeping the grasp<span>.</span></h1></div><p class="lead">A sampled hand can hold the object even when the optimizer’s average hand lets it slip. Compare the two plans, then watch what survives four seconds of simulation.</p></section>
+<div class="tasks" id="tasks" aria-label="Select a demonstration"></div>
+<section id="replay" aria-label="Synchronized rollout gallery">
+<div class="replay-head"><div><p class="kicker" id="kind">Optimizer replay</p><h2 id="task-title">Pouring the beaker</h2></div><label class="pick">Show<select id="view"><option value="plan">Optimizer plans · 3 s</option><option value="execution">Continuous execution · 4 s</option></select></label></div>
+<div class="workspace">
+<div class="controlbar"><label class="pick">Comparison<select id="comparison"><option value="retention">GTF before and after retention</option><option value="fair">All methods with retention</option><option value="adaptive">Forecast covariance controls</option><option value="weighted">Inside GTF’s selection</option><option value="originals">Original methods</option></select></label>
+<label class="pick" id="start-label">Decision starts at<select id="start"><option value="0">0.0 s</option><option value="150">1.5 s</option><option value="300">3.0 s</option></select></label>
+<label class="update" id="update-label"><span>Optimizer update <output id="update-value">2 / 2</output></span><input id="update" type="range" min="1" max="2" value="2" step="1"></label>
+<label class="toggle" id="ghost-label"><input id="ghosts" type="checkbox" checked> Candidate skeletons</label></div>
+<div class="stage" id="stage">
+<article class="panel ref"><div class="tile-head"><i></i><strong>Reference</strong><select id="ref-type" aria-label="Reference display"><option value="human">Camera</option><option value="robot">Kinematic</option></select></div><div class="screen"><canvas class="scene"></canvas><canvas class="overlay"></canvas><video id="human" muted playsinline preload="auto"></video></div><div class="numbers" id="ref-info"></div></article>
+</div>
+<div id="load-state" role="status" aria-live="polite"></div>
+<div class="transport"><button id="play" aria-label="Play replay">▶ Play</button><label class="sr" for="time">Motion time</label><input id="time" type="range" min="0" max="75" value="0" step="1"><output id="clock">0.01 / 3.00 s</output><select id="speed" aria-label="Playback speed"><option value=".5">½×</option><option value="1" selected>1×</option></select><button id="full" aria-label="Expand replay">⛶</button></div>
+</div>
+<p id="caption" class="caption" aria-live="polite"></p><div class="case"><div><p class="kicker">Watch for</p><p id="case-note"></p></div><a id="film" href="#">Open 4 s comparison film ↗</a></div>
+</section>
+<section id="evidence"><div class="section-head"><div><p class="kicker">Across the scored runs</p><h2>How often did the grasp hold?</h2></div><div class="filters"><label class="pick">Measure<select id="endpoint"><option value="plan">Second-update plan</option><option value="execution">Executed grasp and place</option></select></label><label class="pick">Recordings<select id="scope"><option value="all">All four</option><option value="task">Selected task</option></select></label></div></div>
+<p class="summary" id="finding"></p><div class="table-scroll"><table><thead><tr><th>Sampler</th><th>Selection and covariance</th><th>Passing runs</th><th>Pass rate</th><th>Mean physics cost ↓</th><th>Position error ↓</th><th>Orientation error ↓</th></tr></thead><tbody id="counts"></tbody></table></div>
+<p class="caption" id="population"></p>
+<details><summary>How to read the comparisons</summary><div class="gloss">
+<p><b>Grasp retention.</b> SPIDER evaluates its weighted-average plan. If that plan fails the contact test, a sampled plan can replace it only when it passes and has equal or lower stock planning cost. Its whole wrist-and-finger trajectory becomes the center of the next update.</p>
+<p><b>Forecast covariance.</b> GTF draws 16 hand trajectories conditioned on the full reference object path. Their centered covariance shapes finger noise. “Adapt” also uses the sixteen lowest-cost regular candidates to reshape the next draw. The static pool uses forecasts from two development demonstrations across every target.</p>
+<p><b>Same-state plans.</b> The optimizer replays begin at three independently captured SPIDER states. Their shared input controls and scores were verified against the original candidate batches. A pass requires 100 ms of thumb and other-finger contact within 20 mm and 15° of the target, plus half the reference lift when required. A yellow diamond marks the reference object origin.</p>
+<p><b>Continuous executions.</b> Each method carries its own MuJoCo state across three decisions and executes 150, 150 and 100 controls. Planning and execution use nominal CPU physics, without domain randomization. The four-second test adds final placement within 20 mm and 15° for the last 100 ms, with a 1 mm contact tolerance. The orange object moves under physics.</p></div></details>
+</section><footer><span>OakInk2 · Right Inspire hand · CPU MuJoCo 3.7</span><a href="measurements.json">Scored runs and provenance ↗</a><a id="archive" href="../highlights/">Earlier results ↗</a></footer>
+</main></body></html>
